@@ -116,6 +116,10 @@ Release _$ReleaseFromJson(Map<String, dynamic> json) => Release(
   badgesPreview: (json['badges_preview'] as List<dynamic>?)
       ?.map((e) => Badge.fromJson(e as Map<String, dynamic>))
       .toList(),
+  posterAnimation: json['poster_animation'] as String?,
+  screenshotAnimations: (json['screenshot_animations'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
 );
 
 Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
@@ -205,6 +209,8 @@ Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
   'favorites_count': instance.favoritesCount,
   'badge_count': ?instance.badgeCount,
   'badges_preview': ?instance.badgesPreview?.map((e) => e.toJson()).toList(),
+  'poster_animation': ?instance.posterAnimation,
+  'screenshot_animations': ?instance.screenshotAnimations,
 };
 
 EpisodeUpdate _$EpisodeUpdateFromJson(Map<String, dynamic> json) =>
@@ -401,6 +407,7 @@ Related _$RelatedFromJson(Map<String, dynamic> json) => Related(
   name: json['name'] as String,
   nameRu: json['name_ru'] as String,
   releaseCount: (json['release_count'] as num).toInt(),
+  coverAnimation: json['cover_animation'] as String?,
 );
 
 Map<String, dynamic> _$RelatedToJson(Related instance) => <String, dynamic>{
@@ -411,6 +418,7 @@ Map<String, dynamic> _$RelatedToJson(Related instance) => <String, dynamic>{
   'name': instance.name,
   'name_ru': instance.nameRu,
   'release_count': instance.releaseCount,
+  'cover_animation': ?instance.coverAnimation,
 };
 
 ProfileCompact _$ProfileCompactFromJson(Map<String, dynamic> json) =>

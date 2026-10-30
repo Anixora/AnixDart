@@ -326,3 +326,33 @@ enum VerifyResult {
   final int value;
   final String codeName;
 }
+
+enum QrAuthResult {
+  @JsonValue(2)
+  expired(2, 'Expired'),
+  @JsonValue(3)
+  declined(3, 'Declined'),
+  @JsonValue(4)
+  tooManyAttempts(4, 'TooManyAttempts'),
+  @JsonValue(5)
+  pinInvalid(5, 'PinInvalid'),
+  @JsonValue(6)
+  tooManyRequests(6, 'TooManyRequests');
+
+  const QrAuthResult(this.value, this.codeName);
+  final int value;
+  final String codeName;
+}
+
+enum QrAuthStatus {
+  @JsonValue(0)
+  waiting(0, 'Waiting'),
+  @JsonValue(1)
+  scanned(1, 'Scanned'),
+  @JsonValue(2)
+  confirmed(2, 'Confirmed');
+
+  const QrAuthStatus(this.value, this.codeName);
+  final int value;
+  final String codeName;
+}

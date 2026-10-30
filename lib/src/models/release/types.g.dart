@@ -166,6 +166,7 @@ Interesting _$InterestingFromJson(Map<String, dynamic> json) => Interesting(
   type: (json['type'] as num).toInt(),
   action: json['action'] as String,
   isHidden: json['isHidden'] as bool,
+  imageAnimation: json['image_animation'] as String?,
 );
 
 Map<String, dynamic> _$InterestingToJson(Interesting instance) =>
@@ -177,6 +178,7 @@ Map<String, dynamic> _$InterestingToJson(Interesting instance) =>
       'type': instance.type,
       'action': instance.action,
       'isHidden': instance.isHidden,
+      'image_animation': ?instance.imageAnimation,
     };
 
 ReleaseVideoAppealRequest _$ReleaseVideoAppealRequestFromJson(
@@ -413,12 +415,16 @@ TypeResponse _$TypeResponseFromJson(Map<String, dynamic> json) => TypeResponse(
   types: (json['types'] as List<dynamic>)
       .map((e) => Dubber.fromJson(e as Map<String, dynamic>))
       .toList(),
+  popularTypeIds: (json['popular_type_ids'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList(),
 );
 
 Map<String, dynamic> _$TypeResponseToJson(TypeResponse instance) =>
     <String, dynamic>{
       'code': instance.code,
       'types': instance.types.map((e) => e.toJson()).toList(),
+      'popular_type_ids': ?instance.popularTypeIds,
     };
 
 ReleaseVideoHosting _$ReleaseVideoHostingFromJson(Map<String, dynamic> json) =>

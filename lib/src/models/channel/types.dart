@@ -35,11 +35,13 @@ final class Channel {
     required this.isPermBlocked,
     required this.isCreator,
     required this.isAdministratorOrHigher,
-    this.badgeId,
-    this.badgeName,
-    this.badgeType,
-    this.badgeUrl,
+    this.channelBadgeId,
+    this.channelBadgeName,
+    this.channelBadgeType,
+    this.channelBadgeUrl,
     this.lastArticleDate,
+    this.avatarAnimation,
+    this.coverAnimation,
   });
 
   @JsonKey(name: 'id')
@@ -133,19 +135,25 @@ final class Channel {
   final bool isAdministratorOrHigher;
 
   @JsonKey(includeIfNull: false)
-  final int? badgeId;
+  final int? channelBadgeId;
 
   @JsonKey(includeIfNull: false)
-  final String? badgeName;
+  final String? channelBadgeName;
 
   @JsonKey(includeIfNull: false)
-  final int? badgeType;
+  final int? channelBadgeType;
 
   @JsonKey(includeIfNull: false)
-  final String? badgeUrl;
+  final String? channelBadgeUrl;
 
   @JsonKey(includeIfNull: false)
   final int? lastArticleDate;
+
+  @JsonKey(includeIfNull: false)
+  final String? avatarAnimation;
+
+  @JsonKey(includeIfNull: false)
+  final String? coverAnimation;
 
   factory Channel.fromJson(Map<String, dynamic> json) =>
       _$ChannelFromJson(json);

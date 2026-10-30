@@ -1,6 +1,34 @@
 # История изменений
 
-## 1.1.0
+## 1.3.0
+
+- Перенесены изменения AnixartJS 1.2.2 для Anixart 11 BETA (26102910),
+  сверенные с исходниками документации AnixartApiDocs.
+- Добавлены пять методов QR-авторизации: `auth.createQrAuth`, `openQrAuth`,
+  `confirmQrAuth`, `declineQrAuth` и `statusQrAuth`, перечисления `QrAuthResult`
+  и `QrAuthStatus`. Общая модель `QrAuthResponse` допускает незаполненные поля
+  на разных этапах входа и содержит `profile` и `profileToken` после подтверждения.
+  PIN передаётся строкой, сохраняя ведущие нули.
+- Регистрация, повторная отправка кода и восстановление поддерживают параметр
+  `isLongCode` (по умолчанию `true`) и заголовок `X-Long-Code`. Это касается
+  также регистрации через Google, Telegram, VK и Яндекс; OAuth-вход не изменён.
+  Добавлены nullable-поля `codeLength`, `codeTimeLeft` и `attemptsLeft`
+  в соответствующих ответах авторизации.
+- Добавлены `release.continueWatching()` и `search.profileFriends()`.
+- Добавлены поля анимаций профиля, канала, коллекции, релиза, группы связанных
+  релизов и блока рекомендаций, `TypeResponse.popularTypeIds`, а также
+  `ProfileInfoResponse.banExpires` и `isBanned`. Новые поля необязательны
+  для совместимости с прежними ответами.
+- Исправлены поля значка канала: используйте `channelBadgeId`, `channelBadgeName`,
+  `channelBadgeType` и `channelBadgeUrl` вместо `badgeId`, `badgeName`, `badgeType`
+  и `badgeUrl`. JSON-ключи теперь соответствуют API: `channel_badge_*`.
+- Исправлен путь `DeleteNotificationType.articleComment`: `articleComment`
+  вместо `article/comment`.
+- `HttpRequest.headers` принимает строковые, числовые и логические значения;
+  транспорт преобразует значения в строки и сохраняет замену заголовков
+  без учёта регистра.
+
+## 1.2.0
 
 - Перенесены изменения AnixartJS 1.1.0 для API Anixart 10.5: достижения
   (`achievement.get`, `achievement.preview`), разделы значков профиля,

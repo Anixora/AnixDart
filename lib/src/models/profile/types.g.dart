@@ -137,6 +137,7 @@ Profile _$ProfileFromJson(Map<String, dynamic> json) => Profile(
   badgesPreview: (json['badges_preview'] as List<dynamic>?)
       ?.map((e) => Badge.fromJson(e as Map<String, dynamic>))
       .toList(),
+  avatarAnimation: json['avatar_animation'] as String?,
 );
 
 Map<String, dynamic> _$ProfileToJson(Profile instance) => <String, dynamic>{
@@ -244,6 +245,7 @@ Map<String, dynamic> _$ProfileToJson(Profile instance) => <String, dynamic>{
   'is_online': instance.isOnline,
   'badge_count': ?instance.badgeCount,
   'badges_preview': ?instance.badgesPreview?.map((e) => e.toJson()).toList(),
+  'avatar_animation': ?instance.avatarAnimation,
 };
 
 const _$PrivilegeLevelEnumMap = {
@@ -636,6 +638,8 @@ ProfileInfoResponse _$ProfileInfoResponseFromJson(Map<String, dynamic> json) =>
       sponsorshipExpires: (json['sponsorship_expires'] as num).toInt(),
       isPermBanned: json['is_perm_banned'] as bool,
       isSponsor: json['is_sponsor'] as bool,
+      banExpires: (json['ban_expires'] as num?)?.toInt(),
+      isBanned: json['is_banned'] as bool?,
     );
 
 Map<String, dynamic> _$ProfileInfoResponseToJson(
@@ -648,6 +652,8 @@ Map<String, dynamic> _$ProfileInfoResponseToJson(
   'sponsorship_expires': instance.sponsorshipExpires,
   'is_perm_banned': instance.isPermBanned,
   'is_sponsor': instance.isSponsor,
+  'ban_expires': ?instance.banExpires,
+  'is_banned': ?instance.isBanned,
 };
 
 ProfileResponse _$ProfileResponseFromJson(Map<String, dynamic> json) =>

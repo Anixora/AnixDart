@@ -44,6 +44,7 @@ final class AuthApi {
 
   Future<ResendResponse> resend(
     ResendRequest data, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<ResendResponse>(
@@ -52,6 +53,7 @@ final class AuthApi {
         path: "/auth/resend",
         body: UrlEncodedBody({...data.toJson()}),
         resultEnum: {for (final e in ResendResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -62,6 +64,7 @@ final class AuthApi {
 
   Future<RestoreResponse> restore(
     String data, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<RestoreResponse>(
@@ -70,6 +73,7 @@ final class AuthApi {
         path: "/auth/restore",
         body: UrlEncodedBody({"data": data}),
         resultEnum: {for (final e in RestoreResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -80,6 +84,7 @@ final class AuthApi {
 
   Future<RestoreResendResponse> restoreResend(
     RestoreResendRequest data, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<RestoreResendResponse>(
@@ -90,6 +95,7 @@ final class AuthApi {
         resultEnum: {
           for (final e in RestoreResendResult.values) e.value: e.codeName,
         },
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -211,6 +217,7 @@ final class AuthApi {
 
   Future<SignUpResponse> signUp(
     SignUpRequest data, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<SignUpResponse>(
@@ -219,6 +226,7 @@ final class AuthApi {
         path: "/auth/signUp",
         body: UrlEncodedBody({...data.toJson()}),
         resultEnum: {for (final e in SignUpResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -230,6 +238,7 @@ final class AuthApi {
   Future<GoogleResponse> signUpWithGoogle(
     OAuthSignUpRequest data,
     String googleIdToken, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<GoogleResponse>(
@@ -241,6 +250,7 @@ final class AuthApi {
           "googleIdToken": googleIdToken,
         }),
         resultEnum: {for (final e in GoogleResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -252,6 +262,7 @@ final class AuthApi {
   Future<TelegramResponse> signUpWithTelegram(
     OAuthSignUpRequest data,
     String telegramIdToken, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<TelegramResponse>(
@@ -265,6 +276,7 @@ final class AuthApi {
         resultEnum: {
           for (final e in TelegramResult.values) e.value: e.codeName,
         },
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -276,6 +288,7 @@ final class AuthApi {
   Future<VkResponse> signUpWithVk(
     OAuthSignUpRequest data,
     String vkAccessToken, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<VkResponse>(
@@ -287,6 +300,7 @@ final class AuthApi {
           "vkAccessToken": vkAccessToken,
         }),
         resultEnum: {for (final e in VkResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) => VkResponse.fromJson(value as Map<String, dynamic>),
@@ -297,6 +311,7 @@ final class AuthApi {
   Future<YandexResponse> signUpWithYandex(
     OAuthSignUpRequest data,
     String yandexAccessToken, {
+    bool isLongCode = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<YandexResponse>(
@@ -308,6 +323,7 @@ final class AuthApi {
           "yandexAccessToken": yandexAccessToken,
         }),
         resultEnum: {for (final e in YandexResult.values) e.value: e.codeName},
+        headers: {'X-Long-Code': isLongCode ? '1' : '0'},
         options: options,
       ),
       decoder: (value) =>
@@ -330,6 +346,108 @@ final class AuthApi {
       ),
       decoder: (value) =>
           VerifyResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// POST /auth/qr/create. Токен клиента не отправляется.
+  Future<QrAuthCreateResponse> createQrAuth(
+    String device, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<QrAuthCreateResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/auth/qr/create',
+        body: UrlEncodedBody({'device': device}),
+
+        resultEnum: {for (final e in QrAuthResult.values) e.value: e.codeName},
+        options: options,
+      ),
+      decoder: (value) =>
+          QrAuthCreateResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// POST /auth/qr/open. Требуется токен авторизованного профиля.
+  Future<QrAuthOpenResponse> openQrAuth(
+    String key, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<QrAuthOpenResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/auth/qr/open',
+        body: UrlEncodedBody({'key': key}),
+        auth: const AnixartAuth(required: true),
+        resultEnum: {for (final e in QrAuthResult.values) e.value: e.codeName},
+        options: options,
+      ),
+      decoder: (value) =>
+          QrAuthOpenResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// POST /auth/qr/confirm. Требуется токен авторизованного профиля.
+  Future<QrAuthResponse> confirmQrAuth(
+    String key,
+    String pin, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<QrAuthResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/auth/qr/confirm',
+        body: UrlEncodedBody({'key': key, 'pin': pin}),
+        auth: const AnixartAuth(required: true),
+        resultEnum: {for (final e in QrAuthResult.values) e.value: e.codeName},
+        options: options,
+      ),
+      decoder: (value) =>
+          QrAuthResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// POST /auth/qr/decline. Требуется токен авторизованного профиля.
+  Future<QrAuthResponse> declineQrAuth(
+    String key, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<QrAuthResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/auth/qr/decline',
+        body: UrlEncodedBody({'key': key}),
+        auth: const AnixartAuth(required: true),
+        resultEnum: {for (final e in QrAuthResult.values) e.value: e.codeName},
+        options: options,
+      ),
+      decoder: (value) =>
+          QrAuthResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// POST /auth/qr/status. Токен клиента не отправляется.
+  Future<QrAuthStatusResponse> statusQrAuth(
+    String key,
+    String secret, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<QrAuthStatusResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/auth/qr/status',
+        body: UrlEncodedBody({'key': key, 'secret': secret}),
+
+        resultEnum: {for (final e in QrAuthResult.values) e.value: e.codeName},
+        options: options,
+      ),
+      decoder: (value) =>
+          QrAuthStatusResponse.fromJson(value as Map<String, dynamic>),
     );
     return response.data;
   }

@@ -146,6 +146,8 @@ SignUpResponse _$SignUpResponseFromJson(Map<String, dynamic> json) =>
       suggestedLogins: (json['suggested_logins'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SignUpResponseToJson(SignUpResponse instance) =>
@@ -154,6 +156,8 @@ Map<String, dynamic> _$SignUpResponseToJson(SignUpResponse instance) =>
       'codeTimestampExpires': instance.codeTimestampExpires,
       'hash': instance.hash,
       'suggested_logins': instance.suggestedLogins,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 VerifyResponse _$VerifyResponseFromJson(Map<String, dynamic> json) =>
@@ -234,12 +238,16 @@ ResendResponse _$ResendResponseFromJson(Map<String, dynamic> json) =>
     ResendResponse(
       code: (json['code'] as num).toInt(),
       timestampExpires: (json['timestampExpires'] as num).toInt(),
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$ResendResponseToJson(ResendResponse instance) =>
     <String, dynamic>{
       'code': instance.code,
       'timestampExpires': instance.timestampExpires,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 RestoreResponse _$RestoreResponseFromJson(Map<String, dynamic> json) =>
@@ -247,6 +255,8 @@ RestoreResponse _$RestoreResponseFromJson(Map<String, dynamic> json) =>
       code: (json['code'] as num).toInt(),
       hash: json['hash'] as String,
       codeTimestampExpires: (json['codeTimestampExpires'] as num).toInt(),
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$RestoreResponseToJson(RestoreResponse instance) =>
@@ -254,6 +264,8 @@ Map<String, dynamic> _$RestoreResponseToJson(RestoreResponse instance) =>
       'code': instance.code,
       'hash': instance.hash,
       'codeTimestampExpires': instance.codeTimestampExpires,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 RestoreResendResponse _$RestoreResendResponseFromJson(
@@ -261,6 +273,8 @@ RestoreResendResponse _$RestoreResendResponseFromJson(
 ) => RestoreResendResponse(
   code: (json['code'] as num).toInt(),
   timestampExpires: (json['timestampExpires'] as num).toInt(),
+  codeLength: (json['code_length'] as num?)?.toInt(),
+  codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$RestoreResendResponseToJson(
@@ -268,6 +282,8 @@ Map<String, dynamic> _$RestoreResendResponseToJson(
 ) => <String, dynamic>{
   'code': instance.code,
   'timestampExpires': instance.timestampExpires,
+  'code_length': ?instance.codeLength,
+  'code_time_left': ?instance.codeTimeLeft,
 };
 
 RestoreVerifyResponse _$RestoreVerifyResponseFromJson(
@@ -278,6 +294,7 @@ RestoreVerifyResponse _$RestoreVerifyResponseFromJson(
   profileToken: ProfileToken.fromJson(
     json['profileToken'] as Map<String, dynamic>,
   ),
+  attemptsLeft: (json['attempts_left'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$RestoreVerifyResponseToJson(
@@ -286,6 +303,7 @@ Map<String, dynamic> _$RestoreVerifyResponseToJson(
   'code': instance.code,
   'profile': instance.profile.toJson(),
   'profileToken': instance.profileToken.toJson(),
+  'attempts_left': ?instance.attemptsLeft,
 };
 
 SignInResponse _$SignInResponseFromJson(Map<String, dynamic> json) =>
@@ -316,6 +334,8 @@ GoogleResponse _$GoogleResponseFromJson(Map<String, dynamic> json) =>
           .map((e) => e as String)
           .toList(),
       hash: json['hash'] as String,
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$GoogleResponseToJson(GoogleResponse instance) =>
@@ -326,6 +346,8 @@ Map<String, dynamic> _$GoogleResponseToJson(GoogleResponse instance) =>
       'codeTimestampExpires': instance.codeTimestampExpires,
       'suggested_logins': instance.suggestedLogins,
       'hash': instance.hash,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 TelegramResponse _$TelegramResponseFromJson(Map<String, dynamic> json) =>
@@ -340,6 +362,8 @@ TelegramResponse _$TelegramResponseFromJson(Map<String, dynamic> json) =>
           .map((e) => e as String)
           .toList(),
       hash: json['hash'] as String,
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$TelegramResponseToJson(TelegramResponse instance) =>
@@ -350,6 +374,8 @@ Map<String, dynamic> _$TelegramResponseToJson(TelegramResponse instance) =>
       'codeTimestampExpires': instance.codeTimestampExpires,
       'suggested_logins': instance.suggestedLogins,
       'hash': instance.hash,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 VkResponse _$VkResponseFromJson(Map<String, dynamic> json) => VkResponse(
@@ -363,6 +389,8 @@ VkResponse _$VkResponseFromJson(Map<String, dynamic> json) => VkResponse(
       .map((e) => e as String)
       .toList(),
   hash: json['hash'] as String,
+  codeLength: (json['code_length'] as num?)?.toInt(),
+  codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$VkResponseToJson(VkResponse instance) =>
@@ -373,6 +401,8 @@ Map<String, dynamic> _$VkResponseToJson(VkResponse instance) =>
       'codeTimestampExpires': instance.codeTimestampExpires,
       'suggested_logins': instance.suggestedLogins,
       'hash': instance.hash,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 YandexResponse _$YandexResponseFromJson(Map<String, dynamic> json) =>
@@ -388,6 +418,8 @@ YandexResponse _$YandexResponseFromJson(Map<String, dynamic> json) =>
           .toList(),
       hash: json['hash'] as String,
       email: json['email'] as String,
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$YandexResponseToJson(YandexResponse instance) =>
@@ -399,6 +431,8 @@ Map<String, dynamic> _$YandexResponseToJson(YandexResponse instance) =>
       'suggested_logins': instance.suggestedLogins,
       'hash': instance.hash,
       'email': instance.email,
+      'code_length': ?instance.codeLength,
+      'code_time_left': ?instance.codeTimeLeft,
     };
 
 OAuthSignUpRequest _$OAuthSignUpRequestFromJson(Map<String, dynamic> json) =>
@@ -409,3 +443,45 @@ OAuthSignUpRequest _$OAuthSignUpRequestFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$OAuthSignUpRequestToJson(OAuthSignUpRequest instance) =>
     <String, dynamic>{'login': instance.login, 'email': instance.email};
+
+QrAuthResponse _$QrAuthResponseFromJson(Map<String, dynamic> json) =>
+    QrAuthResponse(
+      code: (json['code'] as num).toInt(),
+      attemptsLeft: (json['attempts_left'] as num?)?.toInt(),
+      countryCode: json['country_code'] as String?,
+      device: json['device'] as String?,
+      expiresIn: (json['expires_in'] as num?)?.toInt(),
+      key: json['key'] as String?,
+      pin: json['pin'] as String?,
+      pollInterval: (json['poll_interval'] as num?)?.toInt(),
+      profile: json['profile'] == null
+          ? null
+          : Profile.fromJson(json['profile'] as Map<String, dynamic>),
+      profileToken: json['profileToken'] == null
+          ? null
+          : ProfileToken.fromJson(json['profileToken'] as Map<String, dynamic>),
+      secret: json['secret'] as String?,
+      status: $enumDecodeNullable(_$QrAuthStatusEnumMap, json['status']),
+    );
+
+Map<String, dynamic> _$QrAuthResponseToJson(QrAuthResponse instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'attempts_left': instance.attemptsLeft,
+      'country_code': instance.countryCode,
+      'device': instance.device,
+      'expires_in': instance.expiresIn,
+      'key': instance.key,
+      'pin': instance.pin,
+      'poll_interval': instance.pollInterval,
+      'profile': instance.profile?.toJson(),
+      'profileToken': instance.profileToken?.toJson(),
+      'secret': instance.secret,
+      'status': _$QrAuthStatusEnumMap[instance.status],
+    };
+
+const _$QrAuthStatusEnumMap = {
+  QrAuthStatus.waiting: 0,
+  QrAuthStatus.scanned: 1,
+  QrAuthStatus.confirmed: 2,
+};

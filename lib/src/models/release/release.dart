@@ -85,6 +85,8 @@ final class Release {
     required this.favoritesCount,
     this.badgeCount,
     this.badgesPreview,
+    this.posterAnimation,
+    this.screenshotAnimations,
   });
 
   @JsonKey(name: 'id')
@@ -324,6 +326,12 @@ final class Release {
 
   @JsonKey(includeIfNull: false)
   final List<Badge>? badgesPreview;
+
+  @JsonKey(includeIfNull: false)
+  final String? posterAnimation;
+
+  @JsonKey(includeIfNull: false)
+  final List<String>? screenshotAnimations;
 
   factory Release.fromJson(Map<String, dynamic> json) =>
       _$ReleaseFromJson(json);
@@ -651,6 +659,7 @@ final class Related {
     required this.name,
     required this.nameRu,
     required this.releaseCount,
+    this.coverAnimation,
   });
 
   @JsonKey(name: 'description')
@@ -673,6 +682,9 @@ final class Related {
 
   @JsonKey(name: 'release_count')
   final int releaseCount;
+
+  @JsonKey(includeIfNull: false)
+  final String? coverAnimation;
 
   factory Related.fromJson(Map<String, dynamic> json) =>
       _$RelatedFromJson(json);

@@ -19,6 +19,7 @@ final class Collection {
     required this.isDeleted,
     required this.isFavorite,
     required this.releases,
+    this.coverAnimation,
   });
 
   @JsonKey(name: '@id')
@@ -62,6 +63,9 @@ final class Collection {
 
   @JsonKey(name: 'releases')
   final List<Release> releases;
+
+  @JsonKey(includeIfNull: false)
+  final String? coverAnimation;
 
   factory Collection.fromJson(Map<String, dynamic> json) =>
       _$CollectionFromJson(json);

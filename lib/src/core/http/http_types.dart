@@ -132,7 +132,8 @@ final class HttpRequest {
 
   final Map<int, String>? resultEnum;
 
-  final Map<String, String> headers;
+  /// Строковые, числовые и логические значения преобразуются в строки HTTP.
+  final Map<String, Object> headers;
 
   final RequestOptions options;
 }

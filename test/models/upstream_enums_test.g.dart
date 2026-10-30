@@ -573,7 +573,7 @@ const _$CommentEditResultEnumMap = {
 
 const _$DeleteNotificationTypeEnumMap = {
   DeleteNotificationType.article: 'article/delete',
-  DeleteNotificationType.articleComment: 'article/comment',
+  DeleteNotificationType.articleComment: 'articleComment',
   DeleteNotificationType.collectionComment: 'collectionComment',
   DeleteNotificationType.episode: 'episode',
   DeleteNotificationType.friend: 'friend',

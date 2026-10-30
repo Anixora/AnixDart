@@ -97,6 +97,7 @@ final class Profile {
     required this.isOnline,
     this.badgeCount,
     this.badgesPreview,
+    this.avatarAnimation,
   });
 
   @JsonKey(name: 'id')
@@ -374,6 +375,9 @@ final class Profile {
 
   @JsonKey(includeIfNull: false)
   final List<Badge>? badgesPreview;
+
+  @JsonKey(includeIfNull: false)
+  final String? avatarAnimation;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>
       _$ProfileFromJson(json);
@@ -910,6 +914,8 @@ final class ProfileInfoResponse {
     required this.sponsorshipExpires,
     required this.isPermBanned,
     required this.isSponsor,
+    this.banExpires,
+    this.isBanned,
   });
 
   @JsonKey(name: 'code')
@@ -932,6 +938,12 @@ final class ProfileInfoResponse {
 
   @JsonKey(name: 'is_sponsor')
   final bool isSponsor;
+
+  @JsonKey(includeIfNull: false)
+  final int? banExpires;
+
+  @JsonKey(includeIfNull: false)
+  final bool? isBanned;
 
   factory ProfileInfoResponse.fromJson(Map<String, dynamic> json) =>
       _$ProfileInfoResponseFromJson(json);

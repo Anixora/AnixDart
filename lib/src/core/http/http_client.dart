@@ -354,7 +354,7 @@ class AnixartHttpClient {
     return httpRequest;
   }
 
-  void _mergeHeaders(Map<String, String> target, Map<String, String> source) {
+  void _mergeHeaders(Map<String, String> target, Map<String, Object> source) {
     for (final entry in source.entries) {
       String? existingKey;
 
@@ -369,7 +369,7 @@ class AnixartHttpClient {
         target.remove(existingKey);
       }
 
-      target[entry.key] = entry.value;
+      target[entry.key] = entry.value.toString();
     }
   }
 

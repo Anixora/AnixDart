@@ -23,6 +23,7 @@ Collection _$CollectionFromJson(Map<String, dynamic> json) => Collection(
   releases: (json['releases'] as List<dynamic>)
       .map((e) => Release.fromJson(e as Map<String, dynamic>))
       .toList(),
+  coverAnimation: json['cover_animation'] as String?,
 );
 
 Map<String, dynamic> _$CollectionToJson(Collection instance) =>
@@ -41,6 +42,7 @@ Map<String, dynamic> _$CollectionToJson(Collection instance) =>
       'is_deleted': instance.isDeleted,
       'is_favorite': instance.isFavorite,
       'releases': instance.releases.map((e) => e.toJson()).toList(),
+      'cover_animation': ?instance.coverAnimation,
     };
 
 CollectionResponse _$CollectionResponseFromJson(Map<String, dynamic> json) =>

@@ -152,4 +152,22 @@ final class ReleaseApi {
     );
     return response.data;
   }
+
+  /// Получить релиз в контексте продолжения просмотра.
+  Future<ReleaseResponse> continueWatching(
+    int releaseId, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<ReleaseResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/release/$releaseId/continue',
+        auth: const AnixartAuth(),
+        options: options,
+      ),
+      decoder: (value) =>
+          ReleaseResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
 }

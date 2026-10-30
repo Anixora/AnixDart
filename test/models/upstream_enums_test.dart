@@ -1230,7 +1230,7 @@ void main() {
     for (final (expected, wire, declared) in [
       (
         DeleteNotificationType.articleComment,
-        "article/comment",
+        "articleComment",
         DeleteNotificationType.articleComment.value,
       ),
       (

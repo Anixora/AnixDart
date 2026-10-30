@@ -219,6 +219,8 @@ final class SignUpResponse {
     required this.codeTimestampExpires,
     required this.hash,
     required this.suggestedLogins,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -232,6 +234,12 @@ final class SignUpResponse {
 
   @JsonKey(name: 'suggested_logins')
   final List<String> suggestedLogins;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory SignUpResponse.fromJson(Map<String, dynamic> json) =>
       _$SignUpResponseFromJson(json);
@@ -337,13 +345,24 @@ final class OAuthSignInResponse {
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 final class ResendResponse {
-  const ResendResponse({required this.code, required this.timestampExpires});
+  const ResendResponse({
+    required this.code,
+    required this.timestampExpires,
+    this.codeLength,
+    this.codeTimeLeft,
+  });
 
   @JsonKey(name: 'code')
   final int code;
 
   @JsonKey(name: 'timestampExpires')
   final int timestampExpires;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory ResendResponse.fromJson(Map<String, dynamic> json) =>
       _$ResendResponseFromJson(json);
@@ -356,6 +375,8 @@ final class RestoreResponse {
     required this.code,
     required this.hash,
     required this.codeTimestampExpires,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -367,6 +388,12 @@ final class RestoreResponse {
   @JsonKey(name: 'codeTimestampExpires')
   final int codeTimestampExpires;
 
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
+
   factory RestoreResponse.fromJson(Map<String, dynamic> json) =>
       _$RestoreResponseFromJson(json);
   Map<String, dynamic> toJson() => _$RestoreResponseToJson(this);
@@ -377,6 +404,8 @@ final class RestoreResendResponse {
   const RestoreResendResponse({
     required this.code,
     required this.timestampExpires,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -384,6 +413,12 @@ final class RestoreResendResponse {
 
   @JsonKey(name: 'timestampExpires')
   final int timestampExpires;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory RestoreResendResponse.fromJson(Map<String, dynamic> json) =>
       _$RestoreResendResponseFromJson(json);
@@ -396,6 +431,7 @@ final class RestoreVerifyResponse {
     required this.code,
     required this.profile,
     required this.profileToken,
+    this.attemptsLeft,
   });
 
   @JsonKey(name: 'code')
@@ -406,6 +442,9 @@ final class RestoreVerifyResponse {
 
   @JsonKey(name: 'profileToken')
   final ProfileToken profileToken;
+
+  @JsonKey(includeIfNull: false)
+  final int? attemptsLeft;
 
   factory RestoreVerifyResponse.fromJson(Map<String, dynamic> json) =>
       _$RestoreVerifyResponseFromJson(json);
@@ -443,6 +482,8 @@ final class GoogleResponse {
     required this.codeTimestampExpires,
     required this.suggestedLogins,
     required this.hash,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -462,6 +503,12 @@ final class GoogleResponse {
 
   @JsonKey(name: 'hash')
   final String hash;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory GoogleResponse.fromJson(Map<String, dynamic> json) =>
       _$GoogleResponseFromJson(json);
@@ -477,6 +524,8 @@ final class TelegramResponse {
     required this.codeTimestampExpires,
     required this.suggestedLogins,
     required this.hash,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -496,6 +545,12 @@ final class TelegramResponse {
 
   @JsonKey(name: 'hash')
   final String hash;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory TelegramResponse.fromJson(Map<String, dynamic> json) =>
       _$TelegramResponseFromJson(json);
@@ -511,6 +566,8 @@ final class VkResponse {
     required this.codeTimestampExpires,
     required this.suggestedLogins,
     required this.hash,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -530,6 +587,12 @@ final class VkResponse {
 
   @JsonKey(name: 'hash')
   final String hash;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory VkResponse.fromJson(Map<String, dynamic> json) =>
       _$VkResponseFromJson(json);
@@ -546,6 +609,8 @@ final class YandexResponse {
     required this.suggestedLogins,
     required this.hash,
     required this.email,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -568,6 +633,12 @@ final class YandexResponse {
 
   @JsonKey(name: 'email')
   final String email;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory YandexResponse.fromJson(Map<String, dynamic> json) =>
       _$YandexResponseFromJson(json);
@@ -588,3 +659,44 @@ final class OAuthSignUpRequest {
       _$OAuthSignUpRequestFromJson(json);
   Map<String, dynamic> toJson() => _$OAuthSignUpRequestToJson(this);
 }
+
+/// Общий ответ QR-авторизации. Поля зависят от этапа входа.
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class QrAuthResponse {
+  const QrAuthResponse({
+    required this.code,
+    this.attemptsLeft,
+    this.countryCode,
+    this.device,
+    this.expiresIn,
+    this.key,
+    this.pin,
+    this.pollInterval,
+    this.profile,
+    this.profileToken,
+    this.secret,
+    this.status,
+  });
+  final int code;
+  final int? attemptsLeft;
+  final String? countryCode;
+  final String? device;
+  final int? expiresIn;
+  final String? key;
+  final String? pin;
+  final int? pollInterval;
+  final Profile? profile;
+  @JsonKey(name: 'profileToken')
+  final ProfileToken? profileToken;
+  final String? secret;
+  final QrAuthStatus? status;
+  factory QrAuthResponse.fromJson(Map<String, dynamic> json) =>
+      _$QrAuthResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$QrAuthResponseToJson(this);
+}
+
+// Названия ответов из AnixartJS; API использует общий nullable DTO.
+typedef QrAuthCreateResponse = QrAuthResponse;
+typedef QrAuthOpenResponse = QrAuthResponse;
+typedef QrAuthStatusResponse = QrAuthResponse;

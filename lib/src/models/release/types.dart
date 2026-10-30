@@ -239,6 +239,7 @@ final class Interesting {
     required this.type,
     required this.action,
     required this.isHidden,
+    this.imageAnimation,
   });
 
   @JsonKey(name: 'id')
@@ -261,6 +262,9 @@ final class Interesting {
 
   @JsonKey(name: 'isHidden')
   final bool isHidden;
+
+  @JsonKey(includeIfNull: false)
+  final String? imageAnimation;
 
   factory Interesting.fromJson(Map<String, dynamic> json) =>
       _$InterestingFromJson(json);
@@ -535,13 +539,16 @@ final class ReleaseVideoCategoriesResponse {
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 final class TypeResponse {
-  const TypeResponse({required this.code, required this.types});
+  const TypeResponse({required this.code, required this.types, this.popularTypeIds});
 
   @JsonKey(name: 'code')
   final int code;
 
   @JsonKey(name: 'types')
   final List<Dubber> types;
+
+  @JsonKey(includeIfNull: false)
+  final List<int>? popularTypeIds;
 
   factory TypeResponse.fromJson(Map<String, dynamic> json) =>
       _$TypeResponseFromJson(json);

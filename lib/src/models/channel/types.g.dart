@@ -45,11 +45,13 @@ Channel _$ChannelFromJson(Map<String, dynamic> json) => Channel(
   isPermBlocked: json['is_perm_blocked'] as bool,
   isCreator: json['is_creator'] as bool,
   isAdministratorOrHigher: json['is_administrator_or_higher'] as bool,
-  badgeId: (json['badge_id'] as num?)?.toInt(),
-  badgeName: json['badge_name'] as String?,
-  badgeType: (json['badge_type'] as num?)?.toInt(),
-  badgeUrl: json['badge_url'] as String?,
+  channelBadgeId: (json['channel_badge_id'] as num?)?.toInt(),
+  channelBadgeName: json['channel_badge_name'] as String?,
+  channelBadgeType: (json['channel_badge_type'] as num?)?.toInt(),
+  channelBadgeUrl: json['channel_badge_url'] as String?,
   lastArticleDate: (json['last_article_date'] as num?)?.toInt(),
+  avatarAnimation: json['avatar_animation'] as String?,
+  coverAnimation: json['cover_animation'] as String?,
 );
 
 Map<String, dynamic> _$ChannelToJson(Channel instance) => <String, dynamic>{
@@ -87,11 +89,13 @@ Map<String, dynamic> _$ChannelToJson(Channel instance) => <String, dynamic>{
   'is_perm_blocked': instance.isPermBlocked,
   'is_creator': instance.isCreator,
   'is_administrator_or_higher': instance.isAdministratorOrHigher,
-  'badge_id': ?instance.badgeId,
-  'badge_name': ?instance.badgeName,
-  'badge_type': ?instance.badgeType,
-  'badge_url': ?instance.badgeUrl,
+  'channel_badge_id': ?instance.channelBadgeId,
+  'channel_badge_name': ?instance.channelBadgeName,
+  'channel_badge_type': ?instance.channelBadgeType,
+  'channel_badge_url': ?instance.channelBadgeUrl,
   'last_article_date': ?instance.lastArticleDate,
+  'avatar_animation': ?instance.avatarAnimation,
+  'cover_animation': ?instance.coverAnimation,
 };
 
 const _$ChannelWidgetSortEnumMap = {

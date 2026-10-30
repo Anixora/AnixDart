@@ -263,4 +263,27 @@ final class SearchApi {
     );
     return response.data;
   }
+
+  /// Поиск среди друзей выбранного профиля.
+  Future<PageableResponse<Profile>> profileFriends(
+    int profileId,
+    SearchRequest data, {
+    int page = 0,
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<PageableResponse<Profile>>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/search/profile/friends/$profileId/$page',
+        auth: const AnixartAuth(),
+        body: JsonBody(data.toJson()),
+        options: options,
+      ),
+      decoder: (value) => PageableResponse<Profile>.fromJson(
+        value as Map<String, dynamic>,
+        (item) => Profile.fromJson(item as Map<String, dynamic>),
+      ),
+    );
+    return response.data;
+  }
 }

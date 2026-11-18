@@ -87,6 +87,7 @@ final class Release {
     this.badgesPreview,
     this.posterAnimation,
     this.screenshotAnimations,
+    this.restrictionNote,
   });
 
   @JsonKey(name: 'id')
@@ -333,6 +334,9 @@ final class Release {
   @JsonKey(includeIfNull: false)
   final List<String>? screenshotAnimations;
 
+  @JsonKey(includeIfNull: false)
+  final String? restrictionNote;
+
   factory Release.fromJson(Map<String, dynamic> json) =>
       _$ReleaseFromJson(json);
   Map<String, dynamic> toJson() => _$ReleaseToJson(this);
@@ -539,6 +543,8 @@ final class Source {
     required this.name,
     required this.quality,
     required this.type,
+    this.downloadSpeedLimit,
+    this.isDownloadDisabled,
   });
 
   @JsonKey(name: 'episodes_count')
@@ -555,6 +561,12 @@ final class Source {
 
   @JsonKey(name: 'type')
   final Dubber type;
+
+  @JsonKey(includeIfNull: false)
+  final int? downloadSpeedLimit;
+
+  @JsonKey(includeIfNull: false)
+  final bool? isDownloadDisabled;
 
   factory Source.fromJson(Map<String, dynamic> json) => _$SourceFromJson(json);
   Map<String, dynamic> toJson() => _$SourceToJson(this);

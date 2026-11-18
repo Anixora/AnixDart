@@ -10,12 +10,18 @@ final class EpisodeApi {
     int releaseId,
     int sourceId,
     int position, {
+    bool download = false,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<EpisodeTargetResponse>(
       HttpRequest(
         method: HttpMethod.get,
         path: "/episode/target/${releaseId}/${sourceId}/${position}",
+        query: {'download': download},
+        resultEnum: {
+          for (final e in EpisodeDownloadTargetResult.values)
+            e.value: e.codeName,
+        },
         options: options,
       ),
       decoder: (value) =>
@@ -132,6 +138,25 @@ final class EpisodeApi {
         value as Map<String, dynamic>,
         (value) => EpisodeUpdate.fromJson(value as Map<String, dynamic>),
       ),
+    );
+    return response.data;
+  }
+
+  /// Отметки просмотра серий для выбранных релизов.
+  Future<EpisodeWatchedResponse> watched(
+    List<int> releaseIds, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<EpisodeWatchedResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/episode/watched',
+        auth: const AnixartAuth(),
+        query: {'release_ids': releaseIds.join(',')},
+        options: options,
+      ),
+      decoder: (value) =>
+          EpisodeWatchedResponse.fromJson(value as Map<String, dynamic>),
     );
     return response.data;
   }

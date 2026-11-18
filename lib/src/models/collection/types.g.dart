@@ -24,6 +24,12 @@ Collection _$CollectionFromJson(Map<String, dynamic> json) => Collection(
       .map((e) => Release.fromJson(e as Map<String, dynamic>))
       .toList(),
   coverAnimation: json['cover_animation'] as String?,
+  hasRelease: json['has_release'] as bool?,
+  releaseCount: (json['release_count'] as num?)?.toInt(),
+  releasesPreview: (json['releases_preview'] as List<dynamic>?)
+      ?.map((e) => CollectionReleasePreview.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  watchedCount: (json['watched_count'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$CollectionToJson(Collection instance) =>
@@ -43,6 +49,12 @@ Map<String, dynamic> _$CollectionToJson(Collection instance) =>
       'is_favorite': instance.isFavorite,
       'releases': instance.releases.map((e) => e.toJson()).toList(),
       'cover_animation': ?instance.coverAnimation,
+      'has_release': ?instance.hasRelease,
+      'release_count': ?instance.releaseCount,
+      'releases_preview': ?instance.releasesPreview
+          ?.map((e) => e.toJson())
+          .toList(),
+      'watched_count': ?instance.watchedCount,
     };
 
 CollectionResponse _$CollectionResponseFromJson(Map<String, dynamic> json) =>
@@ -198,3 +210,72 @@ CollectionEditImageResponse _$CollectionEditImageResponseFromJson(
 Map<String, dynamic> _$CollectionEditImageResponseToJson(
   CollectionEditImageResponse instance,
 ) => <String, dynamic>{'code': instance.code, 'url': instance.url};
+
+CollectionReleasePreview _$CollectionReleasePreviewFromJson(
+  Map<String, dynamic> json,
+) => CollectionReleasePreview(
+  id: (json['id'] as num).toInt(),
+  image: json['image'] as String,
+);
+
+Map<String, dynamic> _$CollectionReleasePreviewToJson(
+  CollectionReleasePreview instance,
+) => <String, dynamic>{'id': instance.id, 'image': instance.image};
+
+ReleaseAddCollectionResponse _$ReleaseAddCollectionResponseFromJson(
+  Map<String, dynamic> json,
+) => ReleaseAddCollectionResponse(
+  code: (json['code'] as num).toInt(),
+  collection: json['collection'] == null
+      ? null
+      : Collection.fromJson(json['collection'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ReleaseAddCollectionResponseToJson(
+  ReleaseAddCollectionResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'collection': instance.collection?.toJson(),
+};
+
+ReleaseRemoveCollectionResponse _$ReleaseRemoveCollectionResponseFromJson(
+  Map<String, dynamic> json,
+) => ReleaseRemoveCollectionResponse(
+  code: (json['code'] as num).toInt(),
+  collection: json['collection'] == null
+      ? null
+      : Collection.fromJson(json['collection'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ReleaseRemoveCollectionResponseToJson(
+  ReleaseRemoveCollectionResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'collection': instance.collection?.toJson(),
+};
+
+CollectionHubResponse _$CollectionHubResponseFromJson(
+  Map<String, dynamic> json,
+) => CollectionHubResponse(
+  code: (json['code'] as num).toInt(),
+  my: (json['my'] as List<dynamic>?)
+      ?.map((e) => Collection.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  myCount: (json['my_count'] as num).toInt(),
+  recommended: (json['recommended'] as List<dynamic>?)
+      ?.map((e) => Collection.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  weekly: (json['weekly'] as List<dynamic>?)
+      ?.map((e) => Collection.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$CollectionHubResponseToJson(
+  CollectionHubResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'my': instance.my?.map((e) => e.toJson()).toList(),
+  'my_count': instance.myCount,
+  'recommended': instance.recommended?.map((e) => e.toJson()).toList(),
+  'weekly': instance.weekly?.map((e) => e.toJson()).toList(),
+};

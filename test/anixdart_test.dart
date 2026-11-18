@@ -106,6 +106,7 @@ void main() {
       expect(received.single.uri.path, '/release/101');
       expect(received.single.uri.queryParameters, {
         'extended_mode': 'false',
+        'details': 'true',
         'token': 'test-token',
       });
       expect(received.single.headers.value('API-Version'), 'v2');

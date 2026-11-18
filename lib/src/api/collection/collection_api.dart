@@ -55,6 +55,8 @@ final class CollectionApi {
   Future<PageableResponse<Collection>> profileCollections(
     int profileId, {
     int page = 0,
+    int? sort,
+    int? releaseId,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<PageableResponse<Collection>>(
@@ -62,6 +64,7 @@ final class CollectionApi {
         method: HttpMethod.get,
         path: "/collection/all/profile/${profileId}/${page}",
         auth: const AnixartAuth(),
+        query: {'sort': sort, 'release_id': releaseId},
         options: options,
       ),
       decoder: (value) => PageableResponse<Collection>.fromJson(
@@ -76,6 +79,7 @@ final class CollectionApi {
     int releaseId,
     int sort, {
     int page = 0,
+    bool? friends,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<PageableResponse<Collection>>(
@@ -83,7 +87,7 @@ final class CollectionApi {
         method: HttpMethod.get,
         path: "/collection/all/release/${releaseId}/${page}",
         auth: const AnixartAuth(),
-        query: {"sort": sort},
+        query: {"sort": sort, "friends": friends},
         options: options,
       ),
       decoder: (value) => PageableResponse<Collection>.fromJson(
@@ -110,6 +114,23 @@ final class CollectionApi {
         value as Map<String, dynamic>,
         (value) => Release.fromJson(value as Map<String, dynamic>),
       ),
+    );
+    return response.data;
+  }
+
+  /// Главная страница коллекций: свои, рекомендованные и подборка недели.
+  Future<CollectionHubResponse> hub({
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<CollectionHubResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/collection/hub',
+        auth: const AnixartAuth(),
+        options: options,
+      ),
+      decoder: (value) =>
+          CollectionHubResponse.fromJson(value as Map<String, dynamic>),
     );
     return response.data;
   }

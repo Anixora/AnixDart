@@ -385,13 +385,20 @@ final class FilterRequest {
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 final class EpisodeTargetResponse {
-  const EpisodeTargetResponse({required this.code, required this.episode});
+  const EpisodeTargetResponse({
+    required this.code,
+    required this.episode,
+    this.downloadSpeedLimit,
+  });
 
   @JsonKey(name: 'code')
   final int code;
 
   @JsonKey(name: 'episode')
   final Episode episode;
+
+  @JsonKey(includeIfNull: false)
+  final int? downloadSpeedLimit;
 
   factory EpisodeTargetResponse.fromJson(Map<String, dynamic> json) =>
       _$EpisodeTargetResponseFromJson(json);
@@ -539,7 +546,11 @@ final class ReleaseVideoCategoriesResponse {
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 final class TypeResponse {
-  const TypeResponse({required this.code, required this.types, this.popularTypeIds});
+  const TypeResponse({
+    required this.code,
+    required this.types,
+    this.popularTypeIds,
+  });
 
   @JsonKey(name: 'code')
   final int code;
@@ -575,4 +586,58 @@ final class ReleaseVideoHosting {
   factory ReleaseVideoHosting.fromJson(Map<String, dynamic> json) =>
       _$ReleaseVideoHostingFromJson(json);
   Map<String, dynamic> toJson() => _$ReleaseVideoHostingToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class WatchedSource {
+  const WatchedSource({
+    required this.releaseId,
+    required this.sourceId,
+    required this.positions,
+  });
+  final int releaseId;
+  final int sourceId;
+  final List<int> positions;
+  factory WatchedSource.fromJson(Map<String, dynamic> json) =>
+      _$WatchedSourceFromJson(json);
+  Map<String, dynamic> toJson() => _$WatchedSourceToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class EpisodeWatchedResponse {
+  const EpisodeWatchedResponse({required this.code, this.sources});
+  final int code;
+  final List<WatchedSource>? sources;
+  factory EpisodeWatchedResponse.fromJson(Map<String, dynamic> json) =>
+      _$EpisodeWatchedResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$EpisodeWatchedResponseToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class DiscoverHubResponse {
+  const DiscoverHubResponse({
+    required this.code,
+    this.collections,
+    required this.collectionsPage,
+    required this.collectionsPageCount,
+    this.comments,
+    this.discussing,
+    this.interesting,
+    this.recommendations,
+    required this.recommendationsPage,
+    this.watching,
+  });
+  final int code;
+  final List<Collection>? collections;
+  final int collectionsPage;
+  final int collectionsPageCount;
+  final List<ReleaseComment>? comments;
+  final List<Release>? discussing;
+  final List<Interesting>? interesting;
+  final List<Release>? recommendations;
+  final int recommendationsPage;
+  final List<Release>? watching;
+  factory DiscoverHubResponse.fromJson(Map<String, dynamic> json) =>
+      _$DiscoverHubResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$DiscoverHubResponseToJson(this);
 }

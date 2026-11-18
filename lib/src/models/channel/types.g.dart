@@ -429,6 +429,9 @@ EditorAvailableResponse _$EditorAvailableResponseFromJson(
 ) => EditorAvailableResponse(
   code: (json['code'] as num).toInt(),
   mediaUploadToken: json['media_upload_token'] as String?,
+  limits: json['limits'] == null
+      ? null
+      : ArticleLimits.fromJson(json['limits'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$EditorAvailableResponseToJson(
@@ -436,6 +439,7 @@ Map<String, dynamic> _$EditorAvailableResponseToJson(
 ) => <String, dynamic>{
   'code': instance.code,
   'media_upload_token': instance.mediaUploadToken,
+  'limits': ?instance.limits?.toJson(),
 };
 
 EditorChannelsResponse _$EditorChannelsResponseFromJson(

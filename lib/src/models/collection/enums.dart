@@ -96,3 +96,22 @@ enum CollectionDeleteResult {
   final int value;
   final String codeName;
 }
+
+enum ReleaseRemoveCollectionResult {
+  @JsonValue(2)
+  collectionNotFound(2, 'CollectionNotFound'),
+  @JsonValue(3)
+  collectionNotOwned(3, 'CollectionNotOwned'),
+  @JsonValue(4)
+  invalidRelease(4, 'InvalidRelease'),
+  @JsonValue(5)
+  releaseNotInCollection(5, 'ReleaseNotInCollection'),
+  @JsonValue(6)
+  collectionDeleted(6, 'CollectionDeleted'),
+  @JsonValue(7)
+  lastRelease(7, 'LastRelease');
+
+  const ReleaseRemoveCollectionResult(this.value, this.codeName);
+  final int value;
+  final String codeName;
+}

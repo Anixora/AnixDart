@@ -6,6 +6,7 @@ final class DiscoverApi {
   const DiscoverApi(this._http);
   final AnixartHttpClient _http;
 
+  @Deprecated('Используйте hub(): метод убран из клиента Anixart 11.3')
   Future<PageableResponse<ReleaseComment>> commentsWeek({
     RequestOptions options = const RequestOptions(),
   }) async {
@@ -23,6 +24,7 @@ final class DiscoverApi {
     return response.data;
   }
 
+  @Deprecated('Используйте hub(): метод убран из клиента Anixart 11.3')
   Future<PageableResponse<Release>> discussing({
     RequestOptions options = const RequestOptions(),
   }) async {
@@ -41,6 +43,7 @@ final class DiscoverApi {
     return response.data;
   }
 
+  @Deprecated('Используйте hub(): метод убран из клиента Anixart 11.3')
   Future<PageableResponse<Interesting>> interesting({
     RequestOptions options = const RequestOptions(),
   }) async {
@@ -93,6 +96,29 @@ final class DiscoverApi {
         value as Map<String, dynamic>,
         (value) => Release.fromJson(value as Map<String, dynamic>),
       ),
+    );
+    return response.data;
+  }
+
+  /// Объединённая страница рекомендаций. Для первого запроса страницы равны -1.
+  Future<DiscoverHubResponse> hub({
+    int recommendationsPreviousPage = -1,
+    int collectionsPreviousPage = -1,
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<DiscoverHubResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/discover/hub',
+        auth: const AnixartAuth(),
+        query: {
+          'recommendations_previous_page': recommendationsPreviousPage,
+          'collections_previous_page': collectionsPreviousPage,
+        },
+        options: options,
+      ),
+      decoder: (value) =>
+          DiscoverHubResponse.fromJson(value as Map<String, dynamic>),
     );
     return response.data;
   }

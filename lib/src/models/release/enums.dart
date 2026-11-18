@@ -155,3 +155,14 @@ enum ReleaseVote {
   final int value;
   final String codeName;
 }
+
+enum EpisodeDownloadTargetResult {
+  @JsonValue(2)
+  downloadRestricted(2, 'DownloadRestricted'),
+  @JsonValue(3)
+  downloadSourceRestricted(3, 'DownloadSourceRestricted');
+
+  const EpisodeDownloadTargetResult(this.value, this.codeName);
+  final int value;
+  final String codeName;
+}

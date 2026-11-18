@@ -829,3 +829,36 @@ final class LatestArticleResponse {
       _$LatestArticleResponseFromJson(json);
   Map<String, dynamic> toJson() => _$LatestArticleResponseToJson(this);
 }
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class ArticleLimits {
+  const ArticleLimits({
+    this.maxBlockCount,
+    this.maxHeaderTextLength,
+    this.maxListItemCount,
+    this.maxListItemTextLength,
+    this.maxMediaItemCount,
+    this.maxParagraphTextLength,
+    this.maxQuoteCaptionLength,
+    this.maxQuoteLineBreakCount,
+    this.maxQuoteSerializedTextLength,
+    this.maxQuoteTextLength,
+    this.maxQuoteTotalHrefLength,
+    this.maxTagCount,
+  });
+  final int? maxBlockCount;
+  final int? maxHeaderTextLength;
+  final int? maxListItemCount;
+  final int? maxListItemTextLength;
+  final int? maxMediaItemCount;
+  final int? maxParagraphTextLength;
+  final int? maxQuoteCaptionLength;
+  final int? maxQuoteLineBreakCount;
+  final int? maxQuoteSerializedTextLength;
+  final int? maxQuoteTextLength;
+  final int? maxQuoteTotalHrefLength;
+  final int? maxTagCount;
+  factory ArticleLimits.fromJson(Map<String, dynamic> json) =>
+      _$ArticleLimitsFromJson(json);
+  Map<String, dynamic> toJson() => _$ArticleLimitsToJson(this);
+}

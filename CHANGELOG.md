@@ -1,5 +1,30 @@
 # История изменений
 
+## 1.4.0
+
+- Добавлены `discover.hub()` с независимыми страницами рекомендаций
+  и коллекций, а также `collection.hub()` со своими коллекциями,
+  рекомендациями и подборкой недели. Подборки в ответах — nullable-массивы.
+- Добавлены `collectionMy.releaseRemove()` и `releaseCollections()`.
+  `collectionMy.releaseAdd()` теперь возвращает `ReleaseAddCollectionResponse`
+  с обновлённой коллекцией. Коллекции содержат `hasRelease`, `releaseCount`,
+  `releasesPreview` и `watchedCount`.
+- В `collection.profileCollections()` добавлены необязательные `sort`
+  и `releaseId`, в `collection.releaseCollections()` — `friends`.
+- Добавлен `episode.watched()` для получения отметок просмотра нескольких
+  релизов. В `episode.target()` добавлен `download` (по умолчанию `false`)
+  и обработка кодов `EpisodeDownloadTargetResult`. Источники и ответ эпизода
+  содержат данные об ограничениях загрузки.
+- `release.get()` отправляет `details: true` по умолчанию; детализацию
+  можно отключить через `details: false`. Добавлен `Release.restrictionNote`.
+- Добавлены ограничения редактора `ArticleLimits` в `EditorAvailableResponse.limits`.
+  Новые поля существующих моделей необязательны для совместимости со старыми ответами.
+- `discover.commentsWeek()`, `discussing()`, `interesting()` и
+  `release.continueWatching()` помечены устаревшими. Для подборок используйте
+  `discover.hub()`; прежние методы сохранены.
+- Ограничена версия зависимости генератора `source_helper` для совместимости
+  `json_serializable` с Dart 3.11.
+
 ## 1.3.0
 
 - Перенесены изменения AnixartJS 1.2.2 для Anixart 11 BETA (26102910),

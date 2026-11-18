@@ -600,13 +600,20 @@ final class BlogCreateResponse {
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 final class EditorAvailableResponse {
-  const EditorAvailableResponse({required this.code, this.mediaUploadToken});
+  const EditorAvailableResponse({
+    required this.code,
+    this.mediaUploadToken,
+    this.limits,
+  });
 
   @JsonKey(name: 'code')
   final int code;
 
   @JsonKey(name: 'media_upload_token')
   final String? mediaUploadToken;
+
+  @JsonKey(includeIfNull: false)
+  final ArticleLimits? limits;
 
   factory EditorAvailableResponse.fromJson(Map<String, dynamic> json) =>
       _$EditorAvailableResponseFromJson(json);

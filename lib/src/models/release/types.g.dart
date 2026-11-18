@@ -277,6 +277,7 @@ EpisodeTargetResponse _$EpisodeTargetResponseFromJson(
 ) => EpisodeTargetResponse(
   code: (json['code'] as num).toInt(),
   episode: Episode.fromJson(json['episode'] as Map<String, dynamic>),
+  downloadSpeedLimit: (json['download_speed_limit'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$EpisodeTargetResponseToJson(
@@ -284,6 +285,7 @@ Map<String, dynamic> _$EpisodeTargetResponseToJson(
 ) => <String, dynamic>{
   'code': instance.code,
   'episode': instance.episode.toJson(),
+  'download_speed_limit': ?instance.downloadSpeedLimit,
 };
 
 EpisodeResponse _$EpisodeResponseFromJson(Map<String, dynamic> json) =>
@@ -440,4 +442,77 @@ Map<String, dynamic> _$ReleaseVideoHostingToJson(
   'id': instance.id,
   'name': instance.name,
   'icon': instance.icon,
+};
+
+WatchedSource _$WatchedSourceFromJson(Map<String, dynamic> json) =>
+    WatchedSource(
+      releaseId: (json['release_id'] as num).toInt(),
+      sourceId: (json['source_id'] as num).toInt(),
+      positions: (json['positions'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+    );
+
+Map<String, dynamic> _$WatchedSourceToJson(WatchedSource instance) =>
+    <String, dynamic>{
+      'release_id': instance.releaseId,
+      'source_id': instance.sourceId,
+      'positions': instance.positions,
+    };
+
+EpisodeWatchedResponse _$EpisodeWatchedResponseFromJson(
+  Map<String, dynamic> json,
+) => EpisodeWatchedResponse(
+  code: (json['code'] as num).toInt(),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map((e) => WatchedSource.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$EpisodeWatchedResponseToJson(
+  EpisodeWatchedResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'sources': instance.sources?.map((e) => e.toJson()).toList(),
+};
+
+DiscoverHubResponse _$DiscoverHubResponseFromJson(Map<String, dynamic> json) =>
+    DiscoverHubResponse(
+      code: (json['code'] as num).toInt(),
+      collections: (json['collections'] as List<dynamic>?)
+          ?.map((e) => Collection.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      collectionsPage: (json['collections_page'] as num).toInt(),
+      collectionsPageCount: (json['collections_page_count'] as num).toInt(),
+      comments: (json['comments'] as List<dynamic>?)
+          ?.map((e) => ReleaseComment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      discussing: (json['discussing'] as List<dynamic>?)
+          ?.map((e) => Release.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      interesting: (json['interesting'] as List<dynamic>?)
+          ?.map((e) => Interesting.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      recommendations: (json['recommendations'] as List<dynamic>?)
+          ?.map((e) => Release.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      recommendationsPage: (json['recommendations_page'] as num).toInt(),
+      watching: (json['watching'] as List<dynamic>?)
+          ?.map((e) => Release.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$DiscoverHubResponseToJson(
+  DiscoverHubResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'collections': instance.collections?.map((e) => e.toJson()).toList(),
+  'collections_page': instance.collectionsPage,
+  'collections_page_count': instance.collectionsPageCount,
+  'comments': instance.comments?.map((e) => e.toJson()).toList(),
+  'discussing': instance.discussing?.map((e) => e.toJson()).toList(),
+  'interesting': instance.interesting?.map((e) => e.toJson()).toList(),
+  'recommendations': instance.recommendations?.map((e) => e.toJson()).toList(),
+  'recommendations_page': instance.recommendationsPage,
+  'watching': instance.watching?.map((e) => e.toJson()).toList(),
 };

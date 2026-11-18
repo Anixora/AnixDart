@@ -98,12 +98,12 @@ final class CollectionMyApi {
     return response.data;
   }
 
-  Future<ApiResponse> releaseAdd(
+  Future<ReleaseAddCollectionResponse> releaseAdd(
     int collectionId,
     int releaseId, {
     RequestOptions options = const RequestOptions(),
   }) async {
-    final response = await _http.request<ApiResponse>(
+    final response = await _http.request<ReleaseAddCollectionResponse>(
       HttpRequest(
         method: HttpMethod.get,
         path: "/collectionMy/release/add/${collectionId}",
@@ -115,7 +115,8 @@ final class CollectionMyApi {
         },
         options: options,
       ),
-      decoder: (value) => ApiResponse.fromJson(value as Map<String, dynamic>),
+      decoder: (value) =>
+          ReleaseAddCollectionResponse.fromJson(value as Map<String, dynamic>),
     );
     return response.data;
   }
@@ -134,6 +135,50 @@ final class CollectionMyApi {
       decoder: (value) => PageableResponse<Release>.fromJson(
         value as Map<String, dynamic>,
         (value) => Release.fromJson(value as Map<String, dynamic>),
+      ),
+    );
+    return response.data;
+  }
+
+  Future<ReleaseRemoveCollectionResponse> releaseRemove(
+    int collectionId,
+    int releaseId, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<ReleaseRemoveCollectionResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/collectionMy/release/remove/$collectionId',
+        auth: const AnixartAuth(),
+        query: {'release_id': releaseId},
+        resultEnum: {
+          for (final e in ReleaseRemoveCollectionResult.values)
+            e.value: e.codeName,
+        },
+        options: options,
+      ),
+      decoder: (value) => ReleaseRemoveCollectionResponse.fromJson(
+        value as Map<String, dynamic>,
+      ),
+    );
+    return response.data;
+  }
+
+  Future<PageableResponse<Collection>> releaseCollections(
+    int releaseId, {
+    int page = 0,
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<PageableResponse<Collection>>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/collectionMy/all/release/$releaseId/$page',
+        auth: const AnixartAuth(),
+        options: options,
+      ),
+      decoder: (value) => PageableResponse<Collection>.fromJson(
+        value as Map<String, dynamic>,
+        (item) => Collection.fromJson(item as Map<String, dynamic>),
       ),
     );
     return response.data;

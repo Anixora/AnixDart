@@ -9,6 +9,7 @@ final class ReleaseApi {
   Future<ReleaseResponse> get(
     int releaseId, {
     bool extendedMode = true,
+    bool details = true,
     RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<ReleaseResponse>(
@@ -16,7 +17,7 @@ final class ReleaseApi {
         method: HttpMethod.get,
         path: "/release/${releaseId}",
         auth: const AnixartAuth(),
-        query: {"extended_mode": extendedMode},
+        query: {"extended_mode": extendedMode, "details": details},
         options: options,
       ),
       decoder: (value) =>
@@ -154,6 +155,7 @@ final class ReleaseApi {
   }
 
   /// Получить релиз в контексте продолжения просмотра.
+  @Deprecated('Метод убран из клиента Anixart 11.3')
   Future<ReleaseResponse> continueWatching(
     int releaseId, {
     RequestOptions options = const RequestOptions(),

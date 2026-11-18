@@ -20,6 +20,10 @@ final class Collection {
     required this.isFavorite,
     required this.releases,
     this.coverAnimation,
+    this.hasRelease,
+    this.releaseCount,
+    this.releasesPreview,
+    this.watchedCount,
   });
 
   @JsonKey(name: '@id')
@@ -66,6 +70,18 @@ final class Collection {
 
   @JsonKey(includeIfNull: false)
   final String? coverAnimation;
+
+  @JsonKey(includeIfNull: false)
+  final bool? hasRelease;
+
+  @JsonKey(includeIfNull: false)
+  final int? releaseCount;
+
+  @JsonKey(includeIfNull: false)
+  final List<CollectionReleasePreview>? releasesPreview;
+
+  @JsonKey(includeIfNull: false)
+  final int? watchedCount;
 
   factory Collection.fromJson(Map<String, dynamic> json) =>
       _$CollectionFromJson(json);
@@ -298,4 +314,54 @@ final class CollectionEditImageResponse {
   factory CollectionEditImageResponse.fromJson(Map<String, dynamic> json) =>
       _$CollectionEditImageResponseFromJson(json);
   Map<String, dynamic> toJson() => _$CollectionEditImageResponseToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class CollectionReleasePreview {
+  const CollectionReleasePreview({required this.id, required this.image});
+  final int id;
+  final String image;
+  factory CollectionReleasePreview.fromJson(Map<String, dynamic> json) =>
+      _$CollectionReleasePreviewFromJson(json);
+  Map<String, dynamic> toJson() => _$CollectionReleasePreviewToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class ReleaseAddCollectionResponse {
+  const ReleaseAddCollectionResponse({required this.code, this.collection});
+  final int code;
+  final Collection? collection;
+  factory ReleaseAddCollectionResponse.fromJson(Map<String, dynamic> json) =>
+      _$ReleaseAddCollectionResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$ReleaseAddCollectionResponseToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class ReleaseRemoveCollectionResponse {
+  const ReleaseRemoveCollectionResponse({required this.code, this.collection});
+  final int code;
+  final Collection? collection;
+  factory ReleaseRemoveCollectionResponse.fromJson(Map<String, dynamic> json) =>
+      _$ReleaseRemoveCollectionResponseFromJson(json);
+  Map<String, dynamic> toJson() =>
+      _$ReleaseRemoveCollectionResponseToJson(this);
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class CollectionHubResponse {
+  const CollectionHubResponse({
+    required this.code,
+    this.my,
+    required this.myCount,
+    this.recommended,
+    this.weekly,
+  });
+  final int code;
+  final List<Collection>? my;
+  final int myCount;
+  final List<Collection>? recommended;
+  final List<Collection>? weekly;
+  factory CollectionHubResponse.fromJson(Map<String, dynamic> json) =>
+      _$CollectionHubResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$CollectionHubResponseToJson(this);
 }

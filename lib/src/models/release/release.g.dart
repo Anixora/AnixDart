@@ -120,6 +120,7 @@ Release _$ReleaseFromJson(Map<String, dynamic> json) => Release(
   screenshotAnimations: (json['screenshot_animations'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
+  restrictionNote: json['restriction_note'] as String?,
 );
 
 Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
@@ -211,6 +212,7 @@ Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
   'badges_preview': ?instance.badgesPreview?.map((e) => e.toJson()).toList(),
   'poster_animation': ?instance.posterAnimation,
   'screenshot_animations': ?instance.screenshotAnimations,
+  'restriction_note': ?instance.restrictionNote,
 };
 
 EpisodeUpdate _$EpisodeUpdateFromJson(Map<String, dynamic> json) =>
@@ -337,6 +339,8 @@ Source _$SourceFromJson(Map<String, dynamic> json) => Source(
   name: json['name'] as String,
   quality: (json['quality'] as num).toInt(),
   type: Dubber.fromJson(json['type'] as Map<String, dynamic>),
+  downloadSpeedLimit: (json['download_speed_limit'] as num?)?.toInt(),
+  isDownloadDisabled: json['is_download_disabled'] as bool?,
 );
 
 Map<String, dynamic> _$SourceToJson(Source instance) => <String, dynamic>{
@@ -345,6 +349,8 @@ Map<String, dynamic> _$SourceToJson(Source instance) => <String, dynamic>{
   'name': instance.name,
   'quality': instance.quality,
   'type': instance.type.toJson(),
+  'download_speed_limit': ?instance.downloadSpeedLimit,
+  'is_download_disabled': ?instance.isDownloadDisabled,
 };
 
 ProfileReleaseTypeNotificationPreference

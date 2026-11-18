@@ -571,3 +571,38 @@ LatestArticleResponse _$LatestArticleResponseFromJson(
 Map<String, dynamic> _$LatestArticleResponseToJson(
   LatestArticleResponse instance,
 ) => <String, dynamic>{'code': instance.code, 'articleId': instance.articleId};
+
+ArticleLimits _$ArticleLimitsFromJson(
+  Map<String, dynamic> json,
+) => ArticleLimits(
+  maxBlockCount: (json['max_block_count'] as num?)?.toInt(),
+  maxHeaderTextLength: (json['max_header_text_length'] as num?)?.toInt(),
+  maxListItemCount: (json['max_list_item_count'] as num?)?.toInt(),
+  maxListItemTextLength: (json['max_list_item_text_length'] as num?)?.toInt(),
+  maxMediaItemCount: (json['max_media_item_count'] as num?)?.toInt(),
+  maxParagraphTextLength: (json['max_paragraph_text_length'] as num?)?.toInt(),
+  maxQuoteCaptionLength: (json['max_quote_caption_length'] as num?)?.toInt(),
+  maxQuoteLineBreakCount: (json['max_quote_line_break_count'] as num?)?.toInt(),
+  maxQuoteSerializedTextLength:
+      (json['max_quote_serialized_text_length'] as num?)?.toInt(),
+  maxQuoteTextLength: (json['max_quote_text_length'] as num?)?.toInt(),
+  maxQuoteTotalHrefLength: (json['max_quote_total_href_length'] as num?)
+      ?.toInt(),
+  maxTagCount: (json['max_tag_count'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$ArticleLimitsToJson(ArticleLimits instance) =>
+    <String, dynamic>{
+      'max_block_count': instance.maxBlockCount,
+      'max_header_text_length': instance.maxHeaderTextLength,
+      'max_list_item_count': instance.maxListItemCount,
+      'max_list_item_text_length': instance.maxListItemTextLength,
+      'max_media_item_count': instance.maxMediaItemCount,
+      'max_paragraph_text_length': instance.maxParagraphTextLength,
+      'max_quote_caption_length': instance.maxQuoteCaptionLength,
+      'max_quote_line_break_count': instance.maxQuoteLineBreakCount,
+      'max_quote_serialized_text_length': instance.maxQuoteSerializedTextLength,
+      'max_quote_text_length': instance.maxQuoteTextLength,
+      'max_quote_total_href_length': instance.maxQuoteTotalHrefLength,
+      'max_tag_count': instance.maxTagCount,
+    };

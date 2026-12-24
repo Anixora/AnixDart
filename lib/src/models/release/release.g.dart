@@ -121,6 +121,8 @@ Release _$ReleaseFromJson(Map<String, dynamic> json) => Release(
       ?.map((e) => e as String)
       .toList(),
   restrictionNote: json['restriction_note'] as String?,
+  lastViewEpisodeName: json['last_view_episode_name'] as String?,
+  lastViewEpisodeTypeName: json['last_view_episode_type_name'] as String?,
 );
 
 Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
@@ -213,6 +215,8 @@ Map<String, dynamic> _$ReleaseToJson(Release instance) => <String, dynamic>{
   'poster_animation': ?instance.posterAnimation,
   'screenshot_animations': ?instance.screenshotAnimations,
   'restriction_note': ?instance.restrictionNote,
+  'last_view_episode_name': ?instance.lastViewEpisodeName,
+  'last_view_episode_type_name': ?instance.lastViewEpisodeTypeName,
 };
 
 EpisodeUpdate _$EpisodeUpdateFromJson(Map<String, dynamic> json) =>

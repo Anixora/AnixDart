@@ -1,6 +1,7 @@
 import '../../core/http/http_client.dart';
 import '../../core/http/http_types.dart';
 import '../../models/models.dart';
+import 'episode_api.dart';
 
 final class ReleaseApi {
   const ReleaseApi(this._http);
@@ -172,4 +173,10 @@ final class ReleaseApi {
     );
     return response.data;
   }
+
+  /// Отправить пакет событий телеметрии воспроизведения.
+  Future<ApiResponse> telemetry(
+    EpisodeTelemetryBatchRequest data, {
+    RequestOptions options = const RequestOptions(),
+  }) => EpisodeApi(_http).telemetry(data, options: options);
 }

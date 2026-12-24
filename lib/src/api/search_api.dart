@@ -251,12 +251,7 @@ final class SearchApi {
         path: "/search/releases/${page}",
         auth: const AnixartAuth(),
         body: JsonBody(data.toJson()),
-        options: RequestOptions(
-          timeout: options.timeout,
-          cancelToken: options.cancelToken,
-          throwOnAnixartError: options.throwOnAnixartError,
-          apiVersion: options.apiVersion ?? 2,
-        ),
+        options: options.withDefaultApiVersion(2),
       ),
       decoder: (value) =>
           ReleaseSearchResult.fromJson(value as Map<String, dynamic>),

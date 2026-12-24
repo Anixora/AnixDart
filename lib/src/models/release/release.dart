@@ -88,6 +88,8 @@ final class Release {
     this.posterAnimation,
     this.screenshotAnimations,
     this.restrictionNote,
+    this.lastViewEpisodeName,
+    this.lastViewEpisodeTypeName,
   });
 
   @JsonKey(name: 'id')
@@ -336,6 +338,12 @@ final class Release {
 
   @JsonKey(includeIfNull: false)
   final String? restrictionNote;
+
+  @JsonKey(includeIfNull: false)
+  final String? lastViewEpisodeName;
+
+  @JsonKey(includeIfNull: false)
+  final String? lastViewEpisodeTypeName;
 
   factory Release.fromJson(Map<String, dynamic> json) =>
       _$ReleaseFromJson(json);

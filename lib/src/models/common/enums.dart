@@ -8,13 +8,16 @@ enum CommonResult {
   @JsonValue(401)
   unauthorized(401, "Unauthorized"),
   @JsonValue(402)
-  invalidUserAgent(402, "InvalidUserAgent"),
+  banned(402, "Banned"),
   @JsonValue(403)
   permBan(403, "PermBan");
 
   const CommonResult(this.value, this.codeName);
   final int value;
   final String codeName;
+
+  @Deprecated('Используйте CommonResult.banned')
+  static const CommonResult invalidUserAgent = banned;
 }
 
 enum CommentAddResult {

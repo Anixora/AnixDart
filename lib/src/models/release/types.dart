@@ -519,7 +519,7 @@ final class ReleaseVideoResponse {
   final Release release;
 
   @JsonKey(name: 'streaming_platforms')
-  final ReleaseStreamingPlatform streamingPlatforms;
+  final List<ReleaseStreamingPlatform> streamingPlatforms;
 
   factory ReleaseVideoResponse.fromJson(Map<String, dynamic> json) =>
       _$ReleaseVideoResponseFromJson(json);
@@ -640,4 +640,56 @@ final class DiscoverHubResponse {
   factory DiscoverHubResponse.fromJson(Map<String, dynamic> json) =>
       _$DiscoverHubResponseFromJson(json);
   Map<String, dynamic> toJson() => _$DiscoverHubResponseToJson(this);
+}
+
+/// Событие телеметрии парсинга, загрузки или воспроизведения эпизода.
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class EpisodeTelemetryEventRequest {
+  const EpisodeTelemetryEventRequest({
+    required this.releaseId,
+    required this.sourceId,
+    required this.position,
+    required this.stage,
+    required this.outcome,
+    this.host,
+    this.streamHost,
+    required this.httpStatus,
+    this.errorClass,
+    this.afterRefresh = false,
+    required this.clientTs,
+  });
+
+  final int releaseId;
+  final int sourceId;
+  final int position;
+
+  final String stage;
+  final String outcome;
+
+  final String? host;
+  final String? streamHost;
+
+  final int httpStatus;
+  final String? errorClass;
+
+  @JsonKey(defaultValue: false)
+  final bool afterRefresh;
+
+  final int clientTs;
+
+  factory EpisodeTelemetryEventRequest.fromJson(Map<String, dynamic> json) =>
+      _$EpisodeTelemetryEventRequestFromJson(json);
+  Map<String, dynamic> toJson() => _$EpisodeTelemetryEventRequestToJson(this);
+}
+
+/// Пакет событий телеметрии воспроизведения.
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class EpisodeTelemetryBatchRequest {
+  const EpisodeTelemetryBatchRequest({required this.events});
+
+  final List<EpisodeTelemetryEventRequest> events;
+
+  factory EpisodeTelemetryBatchRequest.fromJson(Map<String, dynamic> json) =>
+      _$EpisodeTelemetryBatchRequestFromJson(json);
+  Map<String, dynamic> toJson() => _$EpisodeTelemetryBatchRequestToJson(this);
 }

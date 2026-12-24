@@ -67,4 +67,6 @@ export 'src/api/import_api.dart';
 
 export 'src/api/export_api.dart';
 
+export 'src/api/recap_api.dart';
+
 export 'src/api/type_api.dart';

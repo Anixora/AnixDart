@@ -221,6 +221,8 @@ OAuthSignInResponse _$OAuthSignInResponseFromJson(Map<String, dynamic> json) =>
           .map((e) => e as String)
           .toList(),
       hash: json['hash'] as String,
+      codeLength: (json['code_length'] as num?)?.toInt(),
+      codeTimeLeft: (json['code_time_left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$OAuthSignInResponseToJson(
@@ -232,6 +234,8 @@ Map<String, dynamic> _$OAuthSignInResponseToJson(
   'codeTimestampExpires': instance.codeTimestampExpires,
   'suggested_logins': instance.suggestedLogins,
   'hash': instance.hash,
+  'code_length': ?instance.codeLength,
+  'code_time_left': ?instance.codeTimeLeft,
 };
 
 ResendResponse _$ResendResponseFromJson(Map<String, dynamic> json) =>

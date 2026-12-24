@@ -205,7 +205,7 @@ print(response.releaseOrNull?.titleRu);
 | Статьи | `article`, `articleComment`, `articleSuggestion` |
 | Уведомления | `notification`, `notificationPreference` |
 | Каналы и лента | `channel`, `feed` |
-| Остальные разделы | `config`, `discover`, `report`, `import`, `export`, `type` |
+| Остальные разделы | `config`, `discover`, `recap`, `report`, `import`, `export`, `type` |
 
 ## Модели и совместимость
 

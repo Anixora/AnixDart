@@ -7,6 +7,7 @@ import '../api/discover_api.dart';
 import '../api/export_api.dart';
 import '../api/feed_api.dart';
 import '../api/import_api.dart';
+import '../api/recap_api.dart';
 import '../api/report_api.dart';
 import '../api/search_api.dart';
 import '../api/type_api.dart';
@@ -71,6 +72,7 @@ final class Endpoints {
       profilePreference = ProfilePreferenceApi(client.http),
       profileReleaseVote = ProfileReleaseVoteApi(client.http),
       profileRoleList = ProfileRoleListApi(client.http),
+      recap = RecapApi(client.http),
       episode = EpisodeApi(client.http),
       favorite = FavoriteApi(client.http),
       filter = FilterApi(client.http),
@@ -114,6 +116,7 @@ final class Endpoints {
   final ProfilePreferenceApi profilePreference;
   final ProfileReleaseVoteApi profileReleaseVote;
   final ProfileRoleListApi profileRoleList;
+  final RecapApi recap;
   final EpisodeApi episode;
   final FavoriteApi favorite;
   final FilterApi filter;

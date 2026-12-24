@@ -9,14 +9,14 @@ final class RelatedApi {
   Future<PageableResponse<Release>> get(
     int relaredId, {
     int page = 0,
-    RequestOptions options = const RequestOptions(apiVersion: 2),
+    RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<PageableResponse<Release>>(
       HttpRequest(
         method: HttpMethod.get,
         path: "/related/${relaredId}/${page}",
         auth: const AnixartAuth(),
-        options: options,
+        options: options.withDefaultApiVersion(2),
       ),
       decoder: (value) => PageableResponse<Release>.fromJson(
         value as Map<String, dynamic>,

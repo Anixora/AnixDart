@@ -1,8 +1,8 @@
 import 'package:json_annotation/json_annotation.dart';
 
 enum DeleteNotificationType {
-  @JsonValue('article/delete')
-  article('article/delete', 'Article'),
+  @JsonValue('article')
+  article('article', 'Article'),
   @JsonValue("articleComment")
   articleComment("articleComment", "ArticleComment"),
   @JsonValue("collectionComment")

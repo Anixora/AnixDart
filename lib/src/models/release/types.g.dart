@@ -380,9 +380,9 @@ ReleaseVideoResponse _$ReleaseVideoResponseFromJson(
       .map((e) => ReleaseVideo.fromJson(e as Map<String, dynamic>))
       .toList(),
   release: Release.fromJson(json['release'] as Map<String, dynamic>),
-  streamingPlatforms: ReleaseStreamingPlatform.fromJson(
-    json['streaming_platforms'] as Map<String, dynamic>,
-  ),
+  streamingPlatforms: (json['streaming_platforms'] as List<dynamic>)
+      .map((e) => ReleaseStreamingPlatform.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$ReleaseVideoResponseToJson(
@@ -393,7 +393,9 @@ Map<String, dynamic> _$ReleaseVideoResponseToJson(
   'can_appeal': instance.canAppeal,
   'last_videos': instance.lastVideos.map((e) => e.toJson()).toList(),
   'release': instance.release.toJson(),
-  'streaming_platforms': instance.streamingPlatforms.toJson(),
+  'streaming_platforms': instance.streamingPlatforms
+      .map((e) => e.toJson())
+      .toList(),
 };
 
 ReleaseVideoCategoriesResponse _$ReleaseVideoCategoriesResponseFromJson(
@@ -515,4 +517,52 @@ Map<String, dynamic> _$DiscoverHubResponseToJson(
   'recommendations': instance.recommendations?.map((e) => e.toJson()).toList(),
   'recommendations_page': instance.recommendationsPage,
   'watching': instance.watching?.map((e) => e.toJson()).toList(),
+};
+
+EpisodeTelemetryEventRequest _$EpisodeTelemetryEventRequestFromJson(
+  Map<String, dynamic> json,
+) => EpisodeTelemetryEventRequest(
+  releaseId: (json['release_id'] as num).toInt(),
+  sourceId: (json['source_id'] as num).toInt(),
+  position: (json['position'] as num).toInt(),
+  stage: json['stage'] as String,
+  outcome: json['outcome'] as String,
+  host: json['host'] as String?,
+  streamHost: json['stream_host'] as String?,
+  httpStatus: (json['http_status'] as num).toInt(),
+  errorClass: json['error_class'] as String?,
+  afterRefresh: json['after_refresh'] as bool? ?? false,
+  clientTs: (json['client_ts'] as num).toInt(),
+);
+
+Map<String, dynamic> _$EpisodeTelemetryEventRequestToJson(
+  EpisodeTelemetryEventRequest instance,
+) => <String, dynamic>{
+  'release_id': instance.releaseId,
+  'source_id': instance.sourceId,
+  'position': instance.position,
+  'stage': instance.stage,
+  'outcome': instance.outcome,
+  'host': instance.host,
+  'stream_host': instance.streamHost,
+  'http_status': instance.httpStatus,
+  'error_class': instance.errorClass,
+  'after_refresh': instance.afterRefresh,
+  'client_ts': instance.clientTs,
+};
+
+EpisodeTelemetryBatchRequest _$EpisodeTelemetryBatchRequestFromJson(
+  Map<String, dynamic> json,
+) => EpisodeTelemetryBatchRequest(
+  events: (json['events'] as List<dynamic>)
+      .map(
+        (e) => EpisodeTelemetryEventRequest.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+);
+
+Map<String, dynamic> _$EpisodeTelemetryBatchRequestToJson(
+  EpisodeTelemetryBatchRequest instance,
+) => <String, dynamic>{
+  'events': instance.events.map((e) => e.toJson()).toList(),
 };

@@ -28,7 +28,7 @@ void main() {
     expect(Category.fromJson(6).id, ReleaseCategory.special);
     expect(const Category(id: ReleaseCategory.ova).toJson()['id'], 3);
     expect(ReleaseStatus.announced.value, 3);
-    expect(CommonResult.invalidUserAgent.value, 402);
+    expect(CommonResult.banned.value, 402);
     expect(() => Category.fromJson(999), throwsArgumentError);
   });
 

@@ -63,4 +63,23 @@ final class ReleaseVideoAppealApi {
     );
     return response.data;
   }
+
+  /// Получить последние видео, на которые пользователь подавал жалобы.
+  Future<PageableResponse<ReleaseVideo>> last({
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<PageableResponse<ReleaseVideo>>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/video/appeal/profile/last',
+        auth: const AnixartAuth(),
+        options: options,
+      ),
+      decoder: (value) => PageableResponse<ReleaseVideo>.fromJson(
+        value as Map<String, dynamic>,
+        (value) => ReleaseVideo.fromJson(value as Map<String, dynamic>),
+      ),
+    );
+    return response.data;
+  }
 }

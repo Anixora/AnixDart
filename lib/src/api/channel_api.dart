@@ -537,4 +537,64 @@ final class ChannelApi {
     );
     return response.data;
   }
+
+  /// Включить уведомления канала.
+  Future<ChannelNotificationsResponse> enableNotifications(
+    int channelId, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    return _updateNotifications('enable', channelId, options);
+  }
+
+  /// Отключить уведомления канала.
+  Future<ChannelNotificationsResponse> disableNotifications(
+    int channelId, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    return _updateNotifications('disable', channelId, options);
+  }
+
+  Future<ChannelNotificationsResponse> _updateNotifications(
+    String action,
+    int channelId,
+    RequestOptions options,
+  ) async {
+    final response = await _http.request<ChannelNotificationsResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/channel/notifications/$action/$channelId',
+        auth: const AnixartAuth(),
+        resultEnum: {
+          for (final e in ChannelNotificationsResult.values)
+            e.value: e.codeName,
+        },
+        options: options,
+      ),
+      decoder: (value) =>
+          ChannelNotificationsResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
+
+  /// Получить список каналов с отключёнными уведомлениями.
+  Future<PageableResponse<Channel>> notificationsDisabled({
+    String? afterTitle,
+    int? afterId,
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<PageableResponse<Channel>>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/channel/notifications/disabled',
+        auth: const AnixartAuth(),
+        query: {'after_title': afterTitle, 'after_id': afterId},
+        options: options,
+      ),
+      decoder: (value) => PageableResponse<Channel>.fromJson(
+        value as Map<String, dynamic>,
+        (value) => Channel.fromJson(value as Map<String, dynamic>),
+      ),
+    );
+    return response.data;
+  }
 }

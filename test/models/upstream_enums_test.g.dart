@@ -543,7 +543,7 @@ const _$CommonResultEnumMap = {
   CommonResult.ok: 0,
   CommonResult.unexpectedError: 1,
   CommonResult.unauthorized: 401,
-  CommonResult.invalidUserAgent: 402,
+  CommonResult.banned: 402,
   CommonResult.permBan: 403,
 };
 
@@ -572,7 +572,7 @@ const _$CommentEditResultEnumMap = {
 };
 
 const _$DeleteNotificationTypeEnumMap = {
-  DeleteNotificationType.article: 'article/delete',
+  DeleteNotificationType.article: 'article',
   DeleteNotificationType.articleComment: 'articleComment',
   DeleteNotificationType.collectionComment: 'collectionComment',
   DeleteNotificationType.episode: 'episode',

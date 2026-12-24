@@ -49,7 +49,7 @@ final class ProfilePreferenceApi {
 
   Future<ChangeEmailResponse> changeEmail(
     ChangeEmailRequest data, {
-    RequestOptions options = const RequestOptions(apiVersion: 2),
+    RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<ChangeEmailResponse>(
       HttpRequest(
@@ -60,7 +60,7 @@ final class ProfilePreferenceApi {
         resultEnum: {
           for (final e in ChangeEmailResult.values) e.value: e.codeName,
         },
-        options: options,
+        options: options.withDefaultApiVersion(2),
       ),
       decoder: (value) =>
           ChangeEmailResponse.fromJson(value as Map<String, dynamic>),
@@ -70,7 +70,7 @@ final class ProfilePreferenceApi {
 
   Future<ChangeEmailResendResponse> changeEmailResend(
     ChangeEmailResendRequest data, {
-    RequestOptions options = const RequestOptions(apiVersion: 2),
+    RequestOptions options = const RequestOptions(),
   }) async {
     final response = await _http.request<ChangeEmailResendResponse>(
       HttpRequest(
@@ -81,7 +81,7 @@ final class ProfilePreferenceApi {
         resultEnum: {
           for (final e in ChangeEmailResendResult.values) e.value: e.codeName,
         },
-        options: options,
+        options: options.withDefaultApiVersion(2),
       ),
       decoder: (value) =>
           ChangeEmailResendResponse.fromJson(value as Map<String, dynamic>),

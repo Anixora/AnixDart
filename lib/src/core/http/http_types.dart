@@ -102,6 +102,13 @@ final class RequestOptions {
 
   final bool? throwOnAnixartError;
   final int? apiVersion;
+
+  RequestOptions withDefaultApiVersion(int apiVersion) => RequestOptions(
+    timeout: timeout,
+    cancelToken: cancelToken,
+    throwOnAnixartError: throwOnAnixartError,
+    apiVersion: this.apiVersion ?? apiVersion,
+  );
 }
 
 final class HttpRequest {

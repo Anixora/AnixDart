@@ -156,7 +156,7 @@ class AnixartHttpClient {
 
       if (responseData.trim().isEmpty) {
         throw HttpError(
-          message: 'Endpoint does not exists',
+          message: 'Endpoint not found or returned an empty response',
           status: response.statusCode,
           response: responseData,
         );

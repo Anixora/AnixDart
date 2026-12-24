@@ -173,3 +173,17 @@ enum ChannelDeleteResult {
   final int value;
   final String codeName;
 }
+
+/// Результат изменения настроек уведомлений канала.
+enum ChannelNotificationsResult {
+  @JsonValue(0)
+  success(0, 'Success'),
+  @JsonValue(2)
+  channelNotFound(2, 'ChannelNotFound'),
+  @JsonValue(3)
+  subscriptionNotExists(3, 'SubscriptionNotExists');
+
+  const ChannelNotificationsResult(this.value, this.codeName);
+  final int value;
+  final String codeName;
+}

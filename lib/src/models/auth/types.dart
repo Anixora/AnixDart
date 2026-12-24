@@ -318,6 +318,8 @@ final class OAuthSignInResponse {
     required this.codeTimestampExpires,
     required this.suggestedLogins,
     required this.hash,
+    this.codeLength,
+    this.codeTimeLeft,
   });
 
   @JsonKey(name: 'code')
@@ -337,6 +339,12 @@ final class OAuthSignInResponse {
 
   @JsonKey(name: 'hash')
   final String hash;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeLength;
+
+  @JsonKey(includeIfNull: false)
+  final int? codeTimeLeft;
 
   factory OAuthSignInResponse.fromJson(Map<String, dynamic> json) =>
       _$OAuthSignInResponseFromJson(json);

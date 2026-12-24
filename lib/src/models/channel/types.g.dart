@@ -52,6 +52,7 @@ Channel _$ChannelFromJson(Map<String, dynamic> json) => Channel(
   lastArticleDate: (json['last_article_date'] as num?)?.toInt(),
   avatarAnimation: json['avatar_animation'] as String?,
   coverAnimation: json['cover_animation'] as String?,
+  isNotificationsEnabled: json['is_notifications_enabled'] as bool?,
 );
 
 Map<String, dynamic> _$ChannelToJson(Channel instance) => <String, dynamic>{
@@ -96,6 +97,7 @@ Map<String, dynamic> _$ChannelToJson(Channel instance) => <String, dynamic>{
   'last_article_date': ?instance.lastArticleDate,
   'avatar_animation': ?instance.avatarAnimation,
   'cover_animation': ?instance.coverAnimation,
+  'is_notifications_enabled': ?instance.isNotificationsEnabled,
 };
 
 const _$ChannelWidgetSortEnumMap = {
@@ -470,4 +472,21 @@ Map<String, dynamic> _$SubscriptionCountResponseToJson(
 ) => <String, dynamic>{
   'code': instance.code,
   'subscription_count': instance.subscriptionCount,
+};
+
+ChannelNotificationsResponse _$ChannelNotificationsResponseFromJson(
+  Map<String, dynamic> json,
+) => ChannelNotificationsResponse(
+  code: (json['code'] as num).toInt(),
+  isArticleNotificationsEnabled:
+      json['is_article_notifications_enabled'] as bool,
+  isNotificationsEnabled: json['is_notifications_enabled'] as bool,
+);
+
+Map<String, dynamic> _$ChannelNotificationsResponseToJson(
+  ChannelNotificationsResponse instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'is_article_notifications_enabled': instance.isArticleNotificationsEnabled,
+  'is_notifications_enabled': instance.isNotificationsEnabled,
 };

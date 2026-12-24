@@ -98,6 +98,12 @@ final class Profile {
     this.badgeCount,
     this.badgesPreview,
     this.avatarAnimation,
+    this.badgeId,
+    this.badgeName,
+    this.badgeType,
+    this.badgeUrl,
+    this.addedDate,
+    this.isSocial,
   });
 
   @JsonKey(name: 'id')
@@ -378,6 +384,24 @@ final class Profile {
 
   @JsonKey(includeIfNull: false)
   final String? avatarAnimation;
+
+  @JsonKey(includeIfNull: false)
+  final int? badgeId;
+
+  @JsonKey(includeIfNull: false)
+  final String? badgeName;
+
+  @JsonKey(includeIfNull: false)
+  final int? badgeType;
+
+  @JsonKey(includeIfNull: false)
+  final String? badgeUrl;
+
+  @JsonKey(includeIfNull: false)
+  final int? addedDate;
+
+  @JsonKey(includeIfNull: false)
+  final bool? isSocial;
 
   factory Profile.fromJson(Map<String, dynamic> json) =>
       _$ProfileFromJson(json);
@@ -1090,7 +1114,7 @@ final class ProfilePreferenceResponse {
     required this.isChangeLoginBanned,
     required this.isGoogleBound,
     required this.isIncognito,
-    required this.isLoginChanged,
+    this.isLoginChanged,
     required this.isTelegramBound,
     required this.isVkBound,
     required this.isYandexBound,
@@ -1162,8 +1186,8 @@ final class ProfilePreferenceResponse {
   @JsonKey(name: 'is_incognito')
   final bool isIncognito;
 
-  @JsonKey(name: 'is_login_changed')
-  final bool isLoginChanged;
+  @JsonKey(name: 'is_login_changed', includeIfNull: false)
+  final bool? isLoginChanged;
 
   @JsonKey(name: 'is_telegram_bound')
   final bool isTelegramBound;

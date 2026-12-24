@@ -160,4 +160,22 @@ final class EpisodeApi {
     );
     return response.data;
   }
+
+  /// Отправить пакет событий телеметрии воспроизведения.
+  Future<ApiResponse> telemetry(
+    EpisodeTelemetryBatchRequest data, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<ApiResponse>(
+      HttpRequest(
+        method: HttpMethod.post,
+        path: '/episode/telemetry',
+        auth: const AnixartAuth(),
+        body: JsonBody(data.toJson()),
+        options: options,
+      ),
+      decoder: (value) => ApiResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
 }

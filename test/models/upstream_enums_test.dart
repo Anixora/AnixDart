@@ -1125,7 +1125,7 @@ void main() {
       (CommonResult.ok, 0, CommonResult.ok.value),
       (CommonResult.unexpectedError, 1, CommonResult.unexpectedError.value),
       (CommonResult.unauthorized, 401, CommonResult.unauthorized.value),
-      (CommonResult.invalidUserAgent, 402, CommonResult.invalidUserAgent.value),
+      (CommonResult.banned, 402, CommonResult.banned.value),
       (CommonResult.permBan, 403, CommonResult.permBan.value),
     ]) {
       final value = EnumFixture.fromJson({'e45': wire});

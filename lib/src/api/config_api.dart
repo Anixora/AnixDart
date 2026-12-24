@@ -63,4 +63,24 @@ final class ConfigApi {
     );
     return response.data;
   }
+
+  /// Получить список объявлений приложения.
+  Future<BulletinsResponse> bulletins(
+    int versionCode, {
+    bool? beta,
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final response = await _http.request<BulletinsResponse>(
+      HttpRequest(
+        method: HttpMethod.get,
+        path: '/config/bulletins',
+        auth: const AnixartAuth(),
+        query: {'version_code': versionCode, 'is_beta': beta ?? false},
+        options: options,
+      ),
+      decoder: (value) =>
+          BulletinsResponse.fromJson(value as Map<String, dynamic>),
+    );
+    return response.data;
+  }
 }

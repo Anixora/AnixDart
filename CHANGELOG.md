@@ -1,5 +1,38 @@
 # История изменений
 
+## 1.5.0
+
+- Перенесены изменения AnixartJS 1.4.0–1.4.1 для API Anixart 11.1, сверенные
+  с OpenAPI-спецификацией AnixartApiDocs.
+- Добавлены `recap.view()` и модели итогов года (`RecapResponse`, `Recap`,
+  `RecapSlideType`, запечатанная иерархия `RecapSlide` с 19 типами слайдов
+  и `RecapViewRequest`).
+- Добавлены методы уведомлений каналов: `channel.enableNotifications()`,
+  `disableNotifications()` и `notificationsDisabled()`, перечисление
+  `ChannelNotificationsResult`, ответ `ChannelNotificationsResponse` и поле
+  `Channel.isNotificationsEnabled`.
+- Добавлен `config.bulletins()`, перечисление `BulletinActions` и модели
+  объявлений (`BulletinsResponse`, `Bulletin`, `BulletinTheme`, `BulletinIcon`,
+  `BulletinAction`, `BulletinButton`, `BulletinStroke`) с корректными
+  `snake_case` JSON-ключами. В `ToggleResponse` добавлены `bulletins`
+  и `yandexAuthAvailable`, `searchBarIconTint` изменён на `bool`, а поля
+  `impMessage*` сделаны необязательными.
+- Добавлены `release.telemetry()`, `episode.telemetry()` и модели телеметрии
+  `EpisodeTelemetryBatchRequest` и `EpisodeTelemetryEventRequest`, а также
+  `releaseVideoAppeal.last()`.
+- `ReleaseVideoResponse.streamingPlatforms` изменён на
+  `List<ReleaseStreamingPlatform>`.
+- В `Profile`, `Release` и `OAuthSignInResponse` добавлены необязательные поля
+  (`badgeId`, `badgeName`, `badgeType`, `badgeUrl`, `addedDate`, `isSocial`,
+  `lastViewEpisodeName`, `lastViewEpisodeTypeName`, `codeLength`, `codeTimeLeft`),
+  а `ProfilePreferenceResponse.isLoginChanged` стал необязательным.
+- Исправлен путь `DeleteNotificationType.article` (`article` вместо
+  `article/delete`), обновлено сообщение о пустом ответе в HTTP-клиенте,
+  `CommonResult.banned` (`402`) заменил `invalidUserAgent` (сохранён
+  устаревший алиас), а `related.get()`, `profilePreference.changeEmail()`
+  и `changeEmailResend()` сохраняют `API-Version: v2` по умолчанию при передаче
+  других параметров `RequestOptions`.
+
 ## 1.4.0
 
 - Добавлены `discover.hub()` с независимыми страницами рекомендаций

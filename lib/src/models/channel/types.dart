@@ -42,6 +42,7 @@ final class Channel {
     this.lastArticleDate,
     this.avatarAnimation,
     this.coverAnimation,
+    this.isNotificationsEnabled,
   });
 
   @JsonKey(name: 'id')
@@ -154,6 +155,9 @@ final class Channel {
 
   @JsonKey(includeIfNull: false)
   final String? coverAnimation;
+
+  @JsonKey(includeIfNull: false)
+  final bool? isNotificationsEnabled;
 
   factory Channel.fromJson(Map<String, dynamic> json) =>
       _$ChannelFromJson(json);
@@ -651,4 +655,27 @@ final class SubscriptionCountResponse {
   factory SubscriptionCountResponse.fromJson(Map<String, dynamic> json) =>
       _$SubscriptionCountResponseFromJson(json);
   Map<String, dynamic> toJson() => _$SubscriptionCountResponseToJson(this);
+}
+
+/// Состояние уведомлений канала.
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
+final class ChannelNotificationsResponse {
+  const ChannelNotificationsResponse({
+    required this.code,
+    required this.isArticleNotificationsEnabled,
+    required this.isNotificationsEnabled,
+  });
+
+  @JsonKey(name: 'code')
+  final int code;
+
+  @JsonKey(name: 'is_article_notifications_enabled')
+  final bool isArticleNotificationsEnabled;
+
+  @JsonKey(name: 'is_notifications_enabled')
+  final bool isNotificationsEnabled;
+
+  factory ChannelNotificationsResponse.fromJson(Map<String, dynamic> json) =>
+      _$ChannelNotificationsResponseFromJson(json);
+  Map<String, dynamic> toJson() => _$ChannelNotificationsResponseToJson(this);
 }

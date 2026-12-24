@@ -138,6 +138,12 @@ Profile _$ProfileFromJson(Map<String, dynamic> json) => Profile(
       ?.map((e) => Badge.fromJson(e as Map<String, dynamic>))
       .toList(),
   avatarAnimation: json['avatar_animation'] as String?,
+  badgeId: (json['badge_id'] as num?)?.toInt(),
+  badgeName: json['badge_name'] as String?,
+  badgeType: (json['badge_type'] as num?)?.toInt(),
+  badgeUrl: json['badge_url'] as String?,
+  addedDate: (json['added_date'] as num?)?.toInt(),
+  isSocial: json['is_social'] as bool?,
 );
 
 Map<String, dynamic> _$ProfileToJson(Profile instance) => <String, dynamic>{
@@ -246,6 +252,12 @@ Map<String, dynamic> _$ProfileToJson(Profile instance) => <String, dynamic>{
   'badge_count': ?instance.badgeCount,
   'badges_preview': ?instance.badgesPreview?.map((e) => e.toJson()).toList(),
   'avatar_animation': ?instance.avatarAnimation,
+  'badge_id': ?instance.badgeId,
+  'badge_name': ?instance.badgeName,
+  'badge_type': ?instance.badgeType,
+  'badge_url': ?instance.badgeUrl,
+  'added_date': ?instance.addedDate,
+  'is_social': ?instance.isSocial,
 };
 
 const _$PrivilegeLevelEnumMap = {
@@ -769,7 +781,7 @@ ProfilePreferenceResponse _$ProfilePreferenceResponseFromJson(
   isChangeLoginBanned: json['is_change_login_banned'] as bool,
   isGoogleBound: json['is_google_bound'] as bool,
   isIncognito: json['is_incognito'] as bool,
-  isLoginChanged: json['is_login_changed'] as bool,
+  isLoginChanged: json['is_login_changed'] as bool?,
   isTelegramBound: json['is_telegram_bound'] as bool,
   isVkBound: json['is_vk_bound'] as bool,
   isYandexBound: json['is_yandex_bound'] as bool,
@@ -800,7 +812,7 @@ Map<String, dynamic> _$ProfilePreferenceResponseToJson(
   'is_change_login_banned': instance.isChangeLoginBanned,
   'is_google_bound': instance.isGoogleBound,
   'is_incognito': instance.isIncognito,
-  'is_login_changed': instance.isLoginChanged,
+  'is_login_changed': ?instance.isLoginChanged,
   'is_telegram_bound': instance.isTelegramBound,
   'is_vk_bound': instance.isVkBound,
   'is_yandex_bound': instance.isYandexBound,
